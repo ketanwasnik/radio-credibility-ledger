@@ -1,0 +1,262 @@
+{
+  "n_scored": 82,
+  "words": {
+    "ref": 1079,
+    "hyp": 1834,
+    "inaudible_marks": 0
+  },
+  "wer_as_registered": 0.9870250231696015,
+  "wer_without_insertions": 0.247451343836886,
+  "wer_inaudible_as_gap": 0.9870250231696015,
+  "gap_split": {
+    "sub": 224,
+    "del": 43,
+    "ins": 798
+  },
+  "insertion_share_top_5_clips": 0.2731829573934837,
+  "insertion_share_top_10_clips": 0.4523809523809524,
+  "clips_with_loop": 0,
+  "insertions_in_loop_clips": 0,
+  "wer_excluding_loop_clips": 0.9870250231696015,
+  "clips_hand_empty_model_not": 0,
+  "median_clip_wer": 0.7386363636363636,
+  "words_per_s_median": {
+    "hand": 1.3653867333773877,
+    "model": 2.029122749231445
+  },
+  "keyword_misses": [
+    {
+      "wid": "W016",
+      "keyword": "box",
+      "hand": 5,
+      "model": 3,
+      "n_hyp": 17,
+      "loop": false,
+      "season": 2025
+    },
+    {
+      "wid": "W007",
+      "keyword": "plan",
+      "hand": 1,
+      "model": 0,
+      "n_hyp": 15,
+      "loop": false,
+      "season": 2024
+    },
+    {
+      "wid": "W013",
+      "keyword": "tyres",
+      "hand": 1,
+      "model": 0,
+      "n_hyp": 29,
+      "loop": false,
+      "season": 2025
+    },
+    {
+      "wid": "W065",
+      "keyword": "stay out",
+      "hand": 2,
+      "model": 1,
+      "n_hyp": 25,
+      "loop": false,
+      "season": 2026
+    }
+  ],
+  "top_insertion_clips": [
+    {
+      "wid": "W022",
+      "season": 2021,
+      "duration_s": 28.61,
+      "n_ref": 5,
+      "n_inaudible": 0,
+      "n_hyp": 73,
+      "sub": 3,
+      "del": 0,
+      "ins": 68,
+      "gap_ins": 68,
+      "max_3gram_repeat": 2
+    },
+    {
+      "wid": "W089",
+      "season": 2018,
+      "duration_s": 27.25,
+      "n_ref": 33,
+      "n_inaudible": 0,
+      "n_hyp": 73,
+      "sub": 2,
+      "del": 0,
+      "ins": 40,
+      "gap_ins": 40,
+      "max_3gram_repeat": 2
+    },
+    {
+      "wid": "W074",
+      "season": 2024,
+      "duration_s": 28.06,
+      "n_ref": 28,
+      "n_inaudible": 0,
+      "n_hyp": 68,
+      "sub": 2,
+      "del": 0,
+      "ins": 40,
+      "gap_ins": 40,
+      "max_3gram_repeat": 1
+    },
+    {
+      "wid": "W021",
+      "season": 2023,
+      "duration_s": 21.05,
+      "n_ref": 12,
+      "n_inaudible": 0,
+      "n_hyp": 49,
+      "sub": 2,
+      "del": 0,
+      "ins": 37,
+      "gap_ins": 37,
+      "max_3gram_repeat": 1
+    },
+    {
+      "wid": "W025",
+      "season": 2018,
+      "duration_s": 15.26,
+      "n_ref": 6,
+      "n_inaudible": 0,
+      "n_hyp": 39,
+      "sub": 0,
+      "del": 0,
+      "ins": 33,
+      "gap_ins": 33,
+      "max_3gram_repeat": 2
+    },
+    {
+      "wid": "W035",
+      "season": 2026,
+      "duration_s": 16.7,
+      "n_ref": 11,
+      "n_inaudible": 0,
+      "n_hyp": 43,
+      "sub": 0,
+      "del": 0,
+      "ins": 32,
+      "gap_ins": 32,
+      "max_3gram_repeat": 2
+    },
+    {
+      "wid": "W010",
+      "season": 2019,
+      "duration_s": 15.24,
+      "n_ref": 6,
+      "n_inaudible": 0,
+      "n_hyp": 36,
+      "sub": 1,
+      "del": 0,
+      "ins": 30,
+      "gap_ins": 30,
+      "max_3gram_repeat": 2
+    },
+    {
+      "wid": "W053",
+      "season": 2021,
+      "duration_s": 26.14,
+      "n_ref": 30,
+      "n_inaudible": 0,
+      "n_hyp": 57,
+      "sub": 2,
+      "del": 0,
+      "ins": 27,
+      "gap_ins": 27,
+      "max_3gram_repeat": 1
+    },
+    {
+      "wid": "W002",
+      "season": 2023,
+      "duration_s": 23.38,
+      "n_ref": 18,
+      "n_inaudible": 0,
+      "n_hyp": 45,
+      "sub": 1,
+      "del": 0,
+      "ins": 27,
+      "gap_ins": 27,
+      "max_3gram_repeat": 2
+    },
+    {
+      "wid": "W048",
+      "season": 2026,
+      "duration_s": 23.9,
+      "n_ref": 25,
+      "n_inaudible": 0,
+      "n_hyp": 52,
+      "sub": 3,
+      "del": 0,
+      "ins": 27,
+      "gap_ins": 27,
+      "max_3gram_repeat": 2
+    },
+    {
+      "wid": "W044",
+      "season": 2020,
+      "duration_s": 16.73,
+      "n_ref": 26,
+      "n_inaudible": 0,
+      "n_hyp": 51,
+      "sub": 10,
+      "del": 0,
+      "ins": 25,
+      "gap_ins": 25,
+      "max_3gram_repeat": 1
+    },
+    {
+      "wid": "W099",
+      "season": 2021,
+      "duration_s": 35.98,
+      "n_ref": 55,
+      "n_inaudible": 0,
+      "n_hyp": 78,
+      "sub": 5,
+      "del": 0,
+      "ins": 23,
+      "gap_ins": 23,
+      "max_3gram_repeat": 1
+    },
+    {
+      "wid": "W057",
+      "season": 2026,
+      "duration_s": 11.21,
+      "n_ref": 3,
+      "n_inaudible": 0,
+      "n_hyp": 25,
+      "sub": 0,
+      "del": 0,
+      "ins": 22,
+      "gap_ins": 22,
+      "max_3gram_repeat": 1
+    },
+    {
+      "wid": "W027",
+      "season": 2026,
+      "duration_s": 19.18,
+      "n_ref": 2,
+      "n_inaudible": 0,
+      "n_hyp": 22,
+      "sub": 0,
+      "del": 0,
+      "ins": 20,
+      "gap_ins": 20,
+      "max_3gram_repeat": 1
+    },
+    {
+      "wid": "W014",
+      "season": 2026,
+      "duration_s": 8.52,
+      "n_ref": 5,
+      "n_inaudible": 0,
+      "n_hyp": 25,
+      "sub": 0,
+      "del": 0,
+      "ins": 20,
+      "gap_ins": 20,
+      "max_3gram_repeat": 1
+    }
+  ]
+}
