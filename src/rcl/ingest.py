@@ -53,14 +53,24 @@ def _retry_wait_s(response, attempt):
         return BACKOFF_BASE_S * 2 ** attempt
 
 
+def _is_no_results(response):
+    try:
+        detail = str(response.json().get("detail", ""))
+    except (ValueError, AttributeError):
+        return False
+    return "no results" in detail.lower()
+
+
 def openf1_get(endpoint, **params):
-    """One OpenF1 endpoint as a DataFrame, spaced and retried on HTTP 429."""
+    """One OpenF1 endpoint as a DataFrame, spaced, retried on HTTP 429, empty on a no-results 404."""
     for attempt in range(MAX_RETRIES + 1):
         gap = MIN_REQUEST_SPACING_S - (time.monotonic() - _last_request_t[0])
         if gap > 0:
             time.sleep(gap)
         r = requests.get(f"{OPENF1_BASE}/{endpoint}", params=params, timeout=HTTP_TIMEOUT_S)
         _last_request_t[0] = time.monotonic()
+        if r.status_code == 404 and _is_no_results(r):
+            return pd.DataFrame()
         if r.status_code != 429:
             r.raise_for_status()
             return pd.DataFrame(r.json())
@@ -81,6 +91,7 @@ def openf1_race_sessions(year):
     s["date_end"] = to_utc(s["date_end"])
     s = s.sort_values("date_start").reset_index(drop=True)
     return s.assign(round=s.index + 1)
+
 
 def pick_session(sessions, ref_date):
     """The single session starting within one day of ref_date."""

@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "id": "S1",
+      "value": 95.0,
+      "bracket": [
+        50,
+        150
+      ],
+      "pass": true
+    },
+    {
+      "id": "S2",
+      "value": 1.0,
+      "bracket": [
+        0.8,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "id": "S3",
+      "value": 1,
+      "bracket": [
+        0,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "id": "S4",
+      "value": 0,
+      "bracket": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "S5",
+      "value": 0.9218143596377749,
+      "bracket": [
+        0.95,
+        null
+      ],
+      "pass": false
+    }
+  ],
+  "gate": {
+    "m_hist": 74.0,
+    "m_2026_rounds_1_12": 22.5,
+    "ratio": 0.30405405405405406,
+    "threshold": 0.25,
+    "pass": true,
+    "pass_at_sensitivity": {
+      "0.15": true,
+      "0.5": false
+    }
+  },
+  "report": {
+    "n_hf_races": 149,
+    "n_openf1_sessions": 82,
+    "median_hf_clips_per_race_by_season": {
+      "2018": 70.0,
+      "2019": 100.0,
+      "2020": 130.0,
+      "2021": 135.0,
+      "2023": 131.0,
+      "2024": 128.0,
+      "2025": 29.0
+    },
+    "median_openf1_window_clips_per_race_by_season": {
+      "2023": 119.0,
+      "2024": 114.5,
+      "2025": 28.0,
+      "2026": 22.5
+    },
+    "median_teams_heard_per_race_by_season": {
+      "2023": 10.0,
+      "2024": 10.0,
+      "2025": 7.0,
+      "2026": 6.0
+    },
+    "gate_year_rounds_with_zero_clips": 4,
+    "hf_races_2023_2025_by_candidates": {
+      "1": 67,
+      "0": 1
+    },
+    "outside_window_minutes_before_start_or_after_end": {
+      "n": 967,
+      "quantiles": {
+        "min": -58.427033333333334,
+        "q25": -43.96711666666667,
+        "median": -37.534200000000006,
+        "q75": -32.14883333333333,
+        "max": 49.77056666666667
+      }
+    }
+  },
+  "provenance": {
+    "hf_dataset": "MikCil/f1-team-radio",
+    "hf_revision": "a0b99e1a325d92d63b574541a24902a660a352ea",
+    "openf1_base": "https://api.openf1.org/v1",
+    "openf1_query_utc": "2026-12-13T13:12:03.857313+00:00",
+    "openf1_cache": "data/cache/openf1",
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.2",
+    "season_tag": "2018-2025 history, R26 rounds 1-12",
+    "sample": "broadcast radio sample"
+  }
+}
