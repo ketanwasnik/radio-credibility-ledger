@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "id": "C1",
+      "value": 22,
+      "bracket": [
+        50,
+        150
+      ],
+      "pass": false
+    },
+    {
+      "id": "C2",
+      "value": 22,
+      "bracket": [
+        50,
+        150
+      ],
+      "pass": false
+    },
+    {
+      "id": "C3",
+      "value": 1.0,
+      "bracket": [
+        0.8,
+        1.25
+      ],
+      "pass": true
+    },
+    {
+      "id": "C4a",
+      "value": 1.0,
+      "bracket": [
+        0.8,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "id": "C4b",
+      "value": 0.0,
+      "bracket": [
+        null,
+        1.0
+      ],
+      "pass": true
+    },
+    {
+      "id": "C5",
+      "value": 0,
+      "bracket": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "C6",
+      "value": 0.9545454545454546,
+      "bracket": [
+        0.95,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "id": "C7",
+      "value": 3.4597333333333333,
+      "bracket": [
+        -5.0,
+        10.0
+      ],
+      "pass": true
+    },
+    {
+      "id": "C8a",
+      "value": 4,
+      "bracket": [
+        10,
+        10
+      ],
+      "pass": false
+    },
+    {
+      "id": "C8b",
+      "value": 0.9523809523809523,
+      "bracket": [
+        0.4,
+        null
+      ],
+      "pass": true
+    }
+  ],
+  "sensitivity": {
+    "C4a_by_tolerance_s": {
+      "2.0": 1.0,
+      "10.0": 1.0
+    },
+    "C6_by_source": {
+      "hf": 0.9545454545454546,
+      "openf1": 0.9545454545454546
+    },
+    "C6_by_source_window_pre0_post60": {
+      "hf": 0.9090909090909091,
+      "openf1": 0.9090909090909091
+    },
+    "C7_drivers_with_lap1_date": 20,
+    "best_classified_teams": [
+      "Red Bull Racing",
+      "McLaren",
+      "Ferrari",
+      "Mercedes"
+    ]
+  },
+  "provenance": {
+    "hf_dataset": "MikCil/f1-team-radio",
+    "hf_revision": "a0b99e1a325d92d63b574541a24902a660a352ea",
+    "openf1_base": "https://api.openf1.org/v1",
+    "openf1_query_utc": "2026-12-13T12:50:42.377849+00:00",
+    "openf1_session_key": 9839,
+    "round_derived": 24,
+    "python_version": "3.12.16",
+    "season_tag": "2025 history",
+    "sample": "broadcast radio sample"
+  }
+}

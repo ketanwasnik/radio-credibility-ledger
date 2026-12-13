@@ -3,7 +3,6 @@ import platform
 from datetime import datetime, timezone
 from pathlib import Path
 
-import fastf1
 import matplotlib
 
 matplotlib.use("Agg")
@@ -14,7 +13,6 @@ import pandas as pd
 from rcl import ingest
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = ROOT / "data" / "cache" / "fastf1"
 INTERIM = ROOT / "data" / "interim"
 RESULTS = ROOT / "results"
 FIGURES = ROOT / "figures"
@@ -27,6 +25,7 @@ DUP_TOL_SENS_S = (2.0, 10.0)
 WINDOW_PRE = pd.Timedelta(minutes=15)  # ASSUMED
 WINDOW_POST = pd.Timedelta(minutes=30)  # ASSUMED
 WINDOW_SENS = (pd.Timedelta(0), pd.Timedelta(minutes=60))
+MIN_LAP1_DRIVERS = 10  # ASSUMED
 N_TOP_TEAMS = 4
 PLOT_RANGE_S = 30.0
 SEASON_TAG = "2025 history"
@@ -89,25 +88,29 @@ def plot_teams(counts, top, path):
 
 
 def main():
-    for d in (CACHE, INTERIM, RESULTS, FIGURES):
+    for d in (INTERIM, RESULTS, FIGURES):
         d.mkdir(parents=True, exist_ok=True)
-    fastf1.Cache.enable_cache(str(CACHE))
-    session = fastf1.get_session(SEASON, EVENT, "R")
-    session.load(laps=True, telemetry=False, weather=False, messages=False)
-    results, laps = session.results, session.laps
-    rnd = int(session.event["RoundNumber"])
 
-    of_sess = ingest.openf1_race_session(SEASON, session.date)
-    radio = ingest.openf1_get("team_radio", session_key=int(of_sess["session_key"]))
-    openf1_query_utc = datetime.now(timezone.utc).isoformat()
     revision = ingest.hf_revision()
     meta = ingest.hf_metadata(revision)
-
     hf = ingest.hf_race_clips(meta, HF_RACE_ID)
+    dates = meta.loc[meta["race_id"] == HF_RACE_ID, "session_date"].unique()
+    if len(dates) != 1:
+        raise ValueError(f"{len(dates)} session dates for {HF_RACE_ID}")
+
+    of_sess = ingest.pick_session(ingest.openf1_race_sessions(SEASON), dates[0])
+    key = int(of_sess["session_key"])
+    radio = ingest.openf1_get("team_radio", session_key=key)
+    drivers = ingest.openf1_get("drivers", session_key=key)
+    result = ingest.openf1_get("session_result", session_key=key)
+    laps1 = ingest.openf1_get("laps", session_key=key, lap_number=1)
+    openf1_query_utc = datetime.now(timezone.utc).isoformat()
+
     of = ingest.openf1_clips(radio)
-    clips = pd.concat([hf, of], ignore_index=True).assign(season=SEASON, round=rnd, session="R")
+    clips = pd.concat([hf, of], ignore_index=True).assign(
+        season=SEASON, round=int(of_sess["round"]), session="R")
     clips = ingest.flag_window(clips, of_sess["date_start"], of_sess["date_end"], WINDOW_PRE, WINDOW_POST)
-    clips = ingest.attach_drivers(clips, results)
+    clips = ingest.attach_drivers(clips, drivers)
     pairs = ingest.nearest_partner(hf, of)
     clips = ingest.mark_duplicates(clips, pairs, DUP_TOL_S)
 
@@ -115,8 +118,9 @@ def main():
     matched = pairs.loc[pairs["dt_s"].abs() <= DUP_TOL_S, "dt_s"]
     win_share = clips.groupby("source")["in_window"].mean()
     kept = clips[clips["dup_of"].isna() & clips["in_window"] & clips["team"].notna()]
-    top = ingest.best_classified_teams(results, N_TOP_TEAMS)
+    top = ingest.best_classified_teams(result, drivers, N_TOP_TEAMS)
     team_counts = kept["team"].value_counts()
+    lap1_med, lap1_n = ingest.lap1_offset_min(laps1, of_sess["date_start"])
 
     values = {
         "C1": n_hf,
@@ -126,26 +130,33 @@ def main():
         "C4b": float(matched.abs().median()) if len(matched) else float("nan"),
         "C5": int(clips["driver_code"].isna().sum()),
         "C6": float(win_share.min()) if len(win_share) else float("nan"),
-        "C7": ingest.lap1_offset_min(laps, of_sess["date_start"]),
+        "C7": lap1_med,
         "C8a": int(kept["team"].nunique()),
         "C8b": float(kept["team"].isin(top).mean()) if len(kept) else float("nan"),
     }
-    checks = [{"id": c, "value": v, "bracket": BRACKETS[c], "pass": bool(within(c, v))}
-              for c, v in values.items()]
+    checks = []
+    for c, v in values.items():
+        ok = within(c, v)
+        if c == "C7":
+            ok = ok and lap1_n >= MIN_LAP1_DRIVERS
+        checks.append({"id": c, "value": v, "bracket": BRACKETS[c], "pass": bool(ok)})
 
     sensitivity = {
         "C4a_by_tolerance_s": {str(t): share_within(pairs["dt_s"], t) for t in DUP_TOL_SENS_S},
+        "C6_by_source": win_share.to_dict(),
         "C6_by_source_window_pre0_post60": ingest.flag_window(
             clips, of_sess["date_start"], of_sess["date_end"], *WINDOW_SENS
         ).groupby("source")["in_window"].mean().to_dict(),
-        "C6_by_source": win_share.to_dict(),
+        "C7_drivers_with_lap1_date": lap1_n,
+        "best_classified_teams": top,
     }
     provenance = {
         "hf_dataset": ingest.HF_REPO,
         "hf_revision": revision,
+        "openf1_base": ingest.OPENF1_BASE,
         "openf1_query_utc": openf1_query_utc,
-        "openf1_session_key": int(of_sess["session_key"]),
-        "fastf1_version": fastf1.__version__,
+        "openf1_session_key": key,
+        "round_derived": int(of_sess["round"]),
         "python_version": platform.python_version(),
         "season_tag": SEASON_TAG,
         "sample": SAMPLE_TAG,

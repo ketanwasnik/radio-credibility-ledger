@@ -18,20 +18,18 @@ def _clips(source, offsets_min, numbers):
     })
 
 
-def _results():
+def _drivers():
     return pd.DataFrame({
-        "DriverNumber": ["1", "4", "16"],
-        "Abbreviation": ["VER", "NOR", "LEC"],
-        "TeamName": ["Red Bull Racing", "McLaren", "Ferrari"],
-        "Position": [1.0, 2.0, 3.0],
+        "driver_number": [1, 4, 16],
+        "name_acronym": ["VER", "NOR", "LEC"],
+        "team_name": ["Red Bull Racing", "McLaren", "Ferrari"],
     })
 
 
 def test_identical_sources_all_matched():
     hf = _clips("hf", [10, 40, 70], ["1", "4", "16"])
     of = _clips("openf1", [10, 40, 70], ["1", "4", "16"])
-    pairs = ingest.nearest_partner(hf, of)
-    assert (pairs["dt_s"].abs() <= TOL_S).all()
+    assert (ingest.nearest_partner(hf, of)["dt_s"].abs() <= TOL_S).all()
 
 
 def test_day_shift_breaks_window_and_matching():
@@ -43,7 +41,7 @@ def test_day_shift_breaks_window_and_matching():
 
 def test_wrong_driver_number_is_unmapped():
     clips = _clips("hf", [10, 40], ["1", "99"])
-    assert ingest.attach_drivers(clips, _results())["driver_code"].isna().sum() == 1
+    assert ingest.attach_drivers(clips, _drivers())["driver_code"].isna().sum() == 1
 
 
 def test_duplicate_marked_only_on_openf1():
@@ -55,7 +53,12 @@ def test_duplicate_marked_only_on_openf1():
     assert out.loc[out["source"] == "openf1", "dup_of"].notna().all()
 
 
-def test_local_time_base_detected():
-    laps = pd.DataFrame({"LapNumber": [1, 1],
-                         "LapStartDate": [pd.Timestamp("2025-12-07 17:03:00")] * 2})
-    assert abs(ingest.lap1_offset_min(laps, START) - 243.0) < 1e-9
+def test_shifted_lap_base_detected():
+    laps = pd.DataFrame({"lap_number": [1, 1], "date_start": ["2025-12-07T17:03:00Z"] * 2})
+    med, n = ingest.lap1_offset_min(laps, START)
+    assert n == 2 and abs(med - 243.0) < 1e-9
+
+
+def test_missing_lap1_dates_give_zero_count():
+    laps = pd.DataFrame({"lap_number": [1, 2], "date_start": [None, "2025-12-07T13:05:00Z"]})
+    assert ingest.lap1_offset_min(laps, START)[1] == 0
