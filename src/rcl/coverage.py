@@ -77,9 +77,10 @@ def hf_all_clips(meta):
 
 
 def match_hf_races(hf, sessions):
-    """OpenF1 session_key for each Hugging Face race_id when exactly one session is within one day."""
-    races = hf[["race_id", "session_date", "season"]].drop_duplicates("race_id").reset_index(drop=True)
-    races["ref"] = pd.to_datetime(races["session_date"]).dt.tz_localize("UTC")
+    """OpenF1 session_key per Hugging Face race, matched on median clip time within one day."""
+    races = (hf.groupby("race_id")
+             .agg(season=("season", "first"), ref=("t_msg_utc", "median"))
+             .reset_index())
     cross = races.merge(sessions[["session_key", "date_start"]], how="cross")
     cross = cross[(cross["date_start"] - cross["ref"]).abs() <= ingest.SESSION_MATCH_TOL]
     n = cross.groupby("race_id").size()

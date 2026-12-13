@@ -51,13 +51,23 @@ def test_same_driver_same_time_other_session_not_matched():
 
 
 def test_hf_race_without_session_is_unmatched():
-    hf = pd.DataFrame({"race_id": ["2021_X", "2025_Y"], "session_date": ["2021-05-01", "2026-03-08"],
-                       "season": [2021, 2025]})
+    hf = pd.DataFrame({"race_id": ["2021_X", "2025_Y"], "season": [2021, 2025],
+                       "t_msg_utc": [pd.Timestamp("2021-05-01T13:00:00Z"), T0]})
     sessions = pd.DataFrame({"session_key": pd.array([1], dtype="Int64"),
                              "date_start": [T0]})
     m = coverage.match_hf_races(hf, sessions).set_index("race_id")
     assert m.loc["2021_X", "n_candidates"] == 0 and pd.isna(m.loc["2021_X", "session_key"])
     assert m.loc["2025_Y", "session_key"] == 1
+
+
+def test_night_race_matched_by_clip_time_not_local_date():
+    start = pd.Timestamp("2025-11-23T04:00:00Z")
+    hf = pd.DataFrame({"race_id": ["2025_Las_Vegas_Grand_Prix"] * 3, "season": [2025] * 3,
+                       "session_date": ["2025-11-21"] * 3,
+                       "t_msg_utc": [start + pd.Timedelta(minutes=m) for m in (5, 40, 90)]})
+    sessions = pd.DataFrame({"session_key": pd.array([7], dtype="Int64"), "date_start": [start]})
+    m = coverage.match_hf_races(hf, sessions)
+    assert m.loc[0, "session_key"] == 7 and m.loc[0, "n_candidates"] == 1
 
 
 def test_session_without_clips_counts_zero():
