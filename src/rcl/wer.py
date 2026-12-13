@@ -19,6 +19,7 @@ KEYWORDS = {
     "stay out": r"\bstay(?:ing)? out\b",
 }
 INAUDIBLE = re.compile(r"\[inaudible\]")
+GAP = "<gap>"
 _PUNCT = re.compile(r"(?!(?<=\d)\.(?=\d))[^\w\s]")
 
 
@@ -42,7 +43,7 @@ def _numbers(tokens):
 
 def normalise(text):
     """Word tokens after case, punctuation, filler, spelling and number normalisation."""
-    t = INAUDIBLE.sub(" ", str(text).lower().replace("\u2019", "'"))
+    t = INAUDIBLE.sub(" ", str(text).lower().replace("’", "'"))
     t = re.sub(r"[-/]", " ", t).replace("'", "")
     t = _PUNCT.sub(" ", t)
     tokens = [SPELLING.get(w, w) for w in t.split() if w not in FILLERS]
@@ -70,6 +71,52 @@ def edit_counts(ref, hyp):
         else:
             ins, j = ins + 1, j - 1
     return int(s), int(dl), int(ins)
+
+
+def normalise_with_gaps(text):
+    """As normalise, but each [inaudible] becomes one gap token."""
+    return [GAP if w == "inaudiblegap" else w
+            for w in normalise(INAUDIBLE.sub(" inaudiblegap ", str(text).lower()))]
+
+
+def edit_counts_gap(ref, hyp):
+    """As edit_counts, but a gap token in ref absorbs any number of hyp words at no cost."""
+    n, m = len(ref), len(hyp)
+    d = np.zeros((n + 1, m + 1), dtype=int)
+    op = np.zeros((n + 1, m + 1), dtype=int)
+    d[0, :] = np.arange(m + 1)
+    op[0, 1:] = 3
+    for i in range(1, n + 1):
+        gap = ref[i - 1] == GAP
+        d[i, 0] = d[i - 1, 0] + (0 if gap else 1)
+        op[i, 0] = 4 if gap else 2
+        for j in range(1, m + 1):
+            if gap:
+                cand = [(d[i - 1, j], 4), (d[i, j - 1], 5)]
+            else:
+                cand = [(d[i - 1, j - 1] + (ref[i - 1] != hyp[j - 1]), 1), (d[i - 1, j] + 1, 2),
+                        (d[i, j - 1] + 1, 3)]
+            d[i, j], op[i, j] = min(cand)
+    s = dl = ins = 0
+    i, j = n, m
+    while i > 0 or j > 0:
+        o = op[i, j]
+        if o == 1:
+            s += ref[i - 1] != hyp[j - 1]
+            i, j = i - 1, j - 1
+        elif o in (2, 4):
+            dl += o == 2
+            i -= 1
+        else:
+            ins += o == 3
+            j -= 1
+    return int(s), int(dl), int(ins)
+
+
+def max_ngram_repeat(tokens, n=3):
+    """Largest number of times any n-word sequence occurs in tokens."""
+    grams = [tuple(tokens[k:k + n]) for k in range(len(tokens) - n + 1)]
+    return max(pd.Series(grams).value_counts().max(), 0) if grams else 0
 
 
 def keyword_counts(tokens):

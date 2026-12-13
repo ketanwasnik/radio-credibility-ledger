@@ -99,3 +99,42 @@ def test_stratified_draw_quota_spread_exclusion_and_reproducible():
     assert "2024_0_0" not in set(s["source_id"])
     s2 = wer.stratified_draw(pool.sample(frac=1.0, random_state=2), 24, seed=5, exclude=["2024_0_0"])
     assert list(s["source_id"]) == list(s2["source_id"])
+
+
+
+def test_gaps_mark_inaudible_positions():
+    assert wer.normalise_with_gaps("Box [inaudible] this lap") == ["box", wer.GAP, "this", "lap"]
+
+
+@pytest.mark.parametrize("ref,hyp,sdi", [
+    ("box <gap> lap", "box box now this lap", (0, 0, 0)),
+    ("<gap>", "", (0, 0, 0)),
+    ("box this lap", "box now lap", (1, 0, 0)),
+    ("copy <gap>", "copy that mate", (0, 0, 0)),
+    ("box <gap> lap", "lap", (0, 1, 0)),
+])
+def test_gap_alignment_known_cases(ref, hyp, sdi):
+    assert wer.edit_counts_gap(ref.split(), hyp.split()) == sdi
+
+
+def test_gap_alignment_equals_plain_alignment_without_gaps():
+    rng = np.random.default_rng(1)
+    vocab = ["box", "plan", "b", "stay", "out"]
+    for _ in range(200):
+        a = list(rng.choice(vocab, size=rng.integers(0, 6)))
+        b = list(rng.choice(vocab, size=rng.integers(0, 6)))
+        assert sum(wer.edit_counts_gap(a, b)) == sum(wer.edit_counts(a, b))
+
+
+def test_gap_never_scores_worse_than_dropping_it():
+    rng = np.random.default_rng(2)
+    vocab = ["box", "plan", "stay", "out", wer.GAP]
+    for _ in range(200):
+        a = list(rng.choice(vocab, size=rng.integers(1, 6)))
+        b = list(rng.choice(vocab[:-1], size=rng.integers(0, 7)))
+        assert sum(wer.edit_counts_gap(a, b)) <= sum(wer.edit_counts([w for w in a if w != wer.GAP], b))
+
+
+def test_max_ngram_repeat_flags_loops():
+    assert wer.max_ngram_repeat("thank you thank you thank you thank you".split(), 2) == 4
+    assert wer.max_ngram_repeat("box this lap".split()) == 1 and wer.max_ngram_repeat([]) == 0
