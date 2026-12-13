@@ -1,0 +1,11 @@
+{
+  "sha256": "890dbe776cfdf74b596f2b520c63ea1b4785d113e940cae91aeb956b3a447f83",
+  "frozen_utc": "2026-12-13T17:00:18.155852+00:00",
+  "sets": [
+    "main"
+  ],
+  "n_clips": 100,
+  "n_unintelligible": 18,
+  "keyword_occurrences_main": 30,
+  "keyword_occurrences_used": 30
+}
