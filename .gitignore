@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+
+data/
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg

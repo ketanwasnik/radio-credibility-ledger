@@ -1,0 +1,11 @@
+pandas
+pyarrow
+fastf1
+requests
+datasets
+faster-whisper
+scipy
+statsmodels
+matplotlib
+streamlit
+pytest
