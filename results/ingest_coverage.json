@@ -20,12 +20,12 @@
     },
     {
       "id": "S3",
-      "value": 1,
+      "value": 0,
       "bracket": [
         0,
         0
       ],
-      "pass": false
+      "pass": true
     },
     {
       "id": "S4",
@@ -38,7 +38,7 @@
     },
     {
       "id": "S5",
-      "value": 0.9218143596377749,
+      "value": 0.921891222745787,
       "bracket": [
         0.95,
         null
@@ -83,16 +83,15 @@
     },
     "gate_year_rounds_with_zero_clips": 4,
     "hf_races_2023_2025_by_candidates": {
-      "1": 67,
-      "0": 1
+      "1": 68
     },
     "outside_window_minutes_before_start_or_after_end": {
-      "n": 967,
+      "n": 978,
       "quantiles": {
         "min": -58.427033333333334,
-        "q25": -43.96711666666667,
-        "median": -37.534200000000006,
-        "q75": -32.14883333333333,
+        "q25": -43.933166666666665,
+        "median": -37.47503333333333,
+        "q75": -32.073816666666666,
         "max": 49.77056666666667
       }
     }
@@ -101,7 +100,7 @@
     "hf_dataset": "MikCil/f1-team-radio",
     "hf_revision": "a0b99e1a325d92d63b574541a24902a660a352ea",
     "openf1_base": "https://api.openf1.org/v1",
-    "openf1_query_utc": "2026-12-13T13:12:03.857313+00:00",
+    "openf1_query_utc": "2026-12-13T13:27:21.823819+00:00",
     "openf1_cache": "data/cache/openf1",
     "python_version": "3.12.16",
     "pandas_version": "3.1.2",
