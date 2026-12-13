@@ -1,0 +1,187 @@
+{
+  "checks": [
+    {
+      "id": "P1",
+      "value": 32.22553249110291,
+      "bracket": [
+        3.4,
+        20.1
+      ],
+      "pass": false
+    },
+    {
+      "id": "P2",
+      "value": 0.7145341129022517,
+      "bracket": [
+        0.5,
+        0.92
+      ],
+      "pass": true
+    },
+    {
+      "id": "P3",
+      "value": 1.269891072,
+      "bracket": [
+        0.8,
+        3.0
+      ],
+      "pass": true
+    },
+    {
+      "id": "P4",
+      "value": 1.4231754431287136,
+      "bracket": [
+        0.75,
+        1.7
+      ],
+      "pass": true
+    },
+    {
+      "id": "P5",
+      "value": 0.04,
+      "bracket": [
+        null,
+        0.05
+      ],
+      "pass": true
+    },
+    {
+      "id": "P6",
+      "value": 0,
+      "bracket": [
+        null,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "id": "P7",
+      "value": 0,
+      "bracket": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "P8",
+      "value": 0.005,
+      "bracket": [
+        null,
+        0.1
+      ],
+      "pass": true
+    }
+  ],
+  "ram_gate": {
+    "peak_rss_gb": 1.269891072,
+    "budget_gb": 6.0,
+    "pass": true
+  },
+  "report": {
+    "n_sample": 200,
+    "n_transcribed": 200,
+    "sample_by_source": {
+      "hf": 195,
+      "openf1": 5
+    },
+    "sample_by_season": {
+      "2018": 14,
+      "2019": 31,
+      "2020": 20,
+      "2021": 41,
+      "2023": 40,
+      "2024": 43,
+      "2025": 7,
+      "2026": 4
+    },
+    "fetch_failures_sample": [],
+    "probe_2026": {
+      "n": 5,
+      "failures": [],
+      "decoded": 5,
+      "duration_s": [
+        6.84,
+        6.86,
+        7.56,
+        9.53,
+        5.88
+      ]
+    },
+    "fetch_stats": {
+      "hf_cached": 0,
+      "hf_fetched": 195,
+      "hf_parquet_files": 5,
+      "hf_row_groups": 25,
+      "hf_rows_per_row_group_median": 630.0,
+      "hf_audio_gb_total_compressed": 2.570151894,
+      "hf_row_groups_touched": 25,
+      "hf_audio_gb_touched_compressed": 2.570151894
+    },
+    "fetch_wall_s": 79.72316474999934,
+    "sweep_clips_per_min": {
+      "2": 22.331924043185463,
+      "4": 28.559849290610984,
+      "6": 31.782245896077242
+    },
+    "chosen_cpu_threads": 6,
+    "model_load_s": 0.5344269159995747,
+    "real_time_factor": 0.19583800495070483,
+    "per_clip_time_s": {
+      "q10": 1.3166356381008881,
+      "median": 1.6360176875004981,
+      "q90": 2.6092575371996642
+    },
+    "duration_s": {
+      "min": 0.432,
+      "q10": 3.888,
+      "median": 7.45446875,
+      "q90": 16.3656,
+      "max": 50.496
+    },
+    "tokens_per_clip": {
+      "q10": 6.0,
+      "median": 19.0,
+      "q90": 54.0
+    },
+    "fixed_cost_fit_single_window": {
+      "a_s": 1.1509815078822152,
+      "b_s_per_token": 0.027090615737146845,
+      "r2": 0.9881014458031971,
+      "n": 192
+    },
+    "decode_ms_median": 4.733708000458137,
+    "n_full_run_clips": 15199,
+    "projected_full_run_h": 7.860744170374979
+  },
+  "provenance": {
+    "hf_dataset": "MikCil/f1-team-radio",
+    "hf_revision": "a0b99e1a325d92d63b574541a24902a660a352ea",
+    "openf1_base": "https://api.openf1.org/v1",
+    "audio_cache": "data/cache/audio",
+    "clip_table": "data/interim/clips_all.parquet",
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.2",
+    "faster_whisper_version": "1.2.1",
+    "ctranslate2_version": "4.9.3",
+    "av_version": "19.1.0",
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "logical_cpus": 6,
+    "whisper_settings": {
+      "model": "small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "language": "en",
+      "task": "transcribe",
+      "beam_size": 5,
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "without_timestamps": true,
+      "vad_filter": false
+    },
+    "seed": 7193,
+    "season_tag": "2018-2025 history, R26 rounds 1-12",
+    "sample": "broadcast radio sample"
+  }
+}
