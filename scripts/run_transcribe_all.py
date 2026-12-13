@@ -226,4 +226,9 @@ def main():
     for c in checks:
         print(f"{c['id']:<3} {'PASS' if c['pass'] else 'FAIL'}  value={c['value']}  bracket={c['bracket']}")
     print(f"RAM {'PASS' if ram_gate['pass'] else 'FAIL'}  peak={values['F5']:.2f} GB  budget={RAM_BUDGET_GB} GB")
-    print(f"transcripts sha256 {report['transcripts_sha256']
+    print(f"transcripts sha256 {report['transcripts_sha256']}")
+    print("ALL CHECKS PASS:", all(c["pass"] for c in checks) and ram_gate["pass"])
+
+
+if __name__ == "__main__":
+    main()
