@@ -24,7 +24,6 @@ INTERIM = ROOT / "data" / "interim"
 RESULTS = ROOT / "results"
 FIGURES = ROOT / "figures"
 M0_RESULTS = RESULTS / "ingest_coverage.json"
-THROUGHPUT = RESULTS / "transcribe_throughput.json"
 
 OPENF1_BATCH = 200
 WINDOW = 500
@@ -33,6 +32,7 @@ SEASON_TAG = "2018-2025 history, R26 rounds 1-12"
 SAMPLE_TAG = "broadcast radio sample"
 HASH_COLUMNS = ["source_id", "ok", "text", "n_tokens"]
 
+RATE_RANGE = (0.80, 1.33)  # ASSUMED: sustained-load factor on the throughput-test time
 BRACKETS = {
     "F1": (6.3, 10.5),
     "F2": (None, 0.015),
@@ -129,7 +129,8 @@ def main():
     if not gate_passed and not (args.before_gate and model_name == "small" and not acc_path.exists()):
         raise SystemExit(f"{model_name} has not passed the accuracy gate")
 
-    tp = json.loads(THROUGHPUT.read_text())
+    sfx = "" if model_name == "small" else f"_{model_name}"
+    tp = json.loads((RESULTS / f"transcribe_throughput{sfx}.json").read_text())
     threads = tp["report"]["chosen_cpu_threads"]
     p1 = [c["value"] for c in tp["checks"] if c["id"] == "P1"][0]
     settings = dict(transcribe.SETTINGS, model=model_name)
@@ -140,6 +141,8 @@ def main():
     audio.assert_sealed(clips)
     kept = audio.kept_clips(clips)
     audio.assert_sealed(kept)
+    test_h = len(kept) / p1 / 60.0
+    BRACKETS["F1"] = (round(RATE_RANGE[0] * test_h, 1), round(RATE_RANGE[1] * test_h, 1))
 
     done = batch.done_ids(parts)
     print(f"{len(done)} of {len(kept)} clips already done")

@@ -1,3 +1,4 @@
+import argparse
 import gc
 import json
 import os
@@ -36,16 +37,29 @@ RAM_BUDGET_GB = 6.0  # ASSUMED: 8 GB unified memory less system share
 SEASON_TAG = "2018-2025 history, R26 rounds 1-12"
 SAMPLE_TAG = "broadcast radio sample"
 
-BRACKETS = {
-    "P1": (3.4, 20.1),
-    "P2": (0.50, 0.92),
-    "P3": (0.8, 3.0),
-    "P4": (0.75, 1.70),
-    "P5": (None, 0.05),
-    "P6": (None, 1),
-    "P7": (0, 0),
-    "P8": (None, 0.10),
+BRACKETS_BY_MODEL = {
+    "small": {
+        "P1": (3.4, 20.1),
+        "P2": (0.50, 0.92),
+        "P3": (0.8, 3.0),
+        "P4": (0.75, 1.70),
+        "P5": (None, 0.05),
+        "P6": (None, 1),
+        "P7": (0, 0),
+        "P8": (None, 0.10),
+    },
+    "medium": {
+        "P1": (7.6, 13.6),
+        "P2": (0.55, 0.85),
+        "P3": (1.5, 4.0),
+        "P4": (1.15, 1.70),
+        "P5": (None, 0.05),
+        "P6": (None, 1),
+        "P7": (0, 0),
+        "P8": (None, 0.10),
+    },
 }
+BRACKETS = {}
 
 
 def within(cid, value):
@@ -114,12 +128,12 @@ def decode_all(sample, data):
     return pd.DataFrame(rows), samples
 
 
-def timed_rate(model, ids, samples):
-    t = sum(transcribe.transcribe_one(model, samples[i])["t_s"] for i in ids)
+def timed_rate(model, ids, samples, settings):
+    t = sum(transcribe.transcribe_one(model, samples[i], settings)["t_s"] for i in ids)
     return 60.0 * len(ids) / t
 
 
-def plot_validation(df, a, b, path):
+def plot_validation(df, a, b, model_name, path):
     one = df[df["n_windows"] == 1]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
     ax1.scatter(one["n_tokens"], one["t_s"], s=12, color="#4C72B0", label="single-window clips")
@@ -137,14 +151,14 @@ def plot_validation(df, a, b, path):
     ax2.set_xlabel("Clip duration (s)")
     ax2.set_ylabel("Clips (count)")
     ax2.legend(fontsize=8)
-    fig.suptitle("Per-clip cost structure, faster-whisper small int8 CPU\n"
+    fig.suptitle(f"Per-clip cost structure, faster-whisper {model_name} int8 CPU\n"
                  f"measured · {SEASON_TAG} · {SAMPLE_TAG}", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
-def plot_engineering(rates, chosen, n_full, path):
+def plot_engineering(rates, chosen, n_full, model_name, path):
     th = sorted(rates)
     r = [rates[t] for t in th]
     lo, hi = BRACKETS["P1"]
@@ -158,7 +172,7 @@ def plot_engineering(rates, chosen, n_full, path):
             color=["#C44E52" if t == chosen else "#4C72B0" for t in th])
     ax2.set_xlabel("cpu_threads (red = chosen)")
     ax2.set_ylabel(f"Projected full run, {n_full} clips (h)")
-    fig.suptitle(f"Thread sweep ({N_SWEEP} clips each) and full-run projection\n"
+    fig.suptitle(f"Thread sweep ({N_SWEEP} clips each) and full-run projection, {model_name}\n"
                  f"measured · {SEASON_TAG} · {SAMPLE_TAG}", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
@@ -166,6 +180,12 @@ def plot_engineering(rates, chosen, n_full, path):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="small", choices=list(BRACKETS_BY_MODEL))
+    model_name = ap.parse_args().model
+    BRACKETS.update(BRACKETS_BY_MODEL[model_name])
+    settings = dict(transcribe.SETTINGS, model=model_name)
+    sfx = "" if model_name == "small" else f"_{model_name}"
     for d in (AUDIO_CACHE, INTERIM, RESULTS, FIGURES):
         d.mkdir(parents=True, exist_ok=True)
 
@@ -194,23 +214,23 @@ def main():
 
     rates = {}
     for th in SWEEP_THREADS:
-        m = transcribe.load_model(th)
+        m = transcribe.load_model(th, settings)
         for i in warm:
-            transcribe.transcribe_one(m, samples[i])
-        rates[th] = timed_rate(m, sweep_ids, samples)
+            transcribe.transcribe_one(m, samples[i], settings)
+        rates[th] = timed_rate(m, sweep_ids, samples, settings)
         print(f"sweep cpu_threads={th}: {rates[th]:.2f} clips/min")
         del m
         gc.collect()
     chosen = transcribe.choose_threads(rates, THREAD_TIE_TOL)
 
     t0 = time.perf_counter()
-    model = transcribe.load_model(chosen)
+    model = transcribe.load_model(chosen, settings)
     load_s = time.perf_counter() - t0
     for i in warm:
-        transcribe.transcribe_one(model, samples[i])
+        transcribe.transcribe_one(model, samples[i], settings)
     out = []
     for k, i in enumerate(ok_ids):
-        out.append({"source_id": i, **transcribe.transcribe_one(model, samples[i])})
+        out.append({"source_id": i, **transcribe.transcribe_one(model, samples[i], settings)})
         if (k + 1) % 25 == 0:
             print(f"main run: {k + 1}/{len(ok_ids)} clips")
     tr = pd.DataFrame(out)
@@ -278,19 +298,19 @@ def main():
         "machine": platform.machine(),
         "platform": platform.platform(),
         "logical_cpus": os.cpu_count(),
-        "whisper_settings": transcribe.SETTINGS,
+        "whisper_settings": settings,
         "seed": SEED,
         "season_tag": SEASON_TAG,
         "sample": SAMPLE_TAG,
     }
 
-    run.to_parquet(INTERIM / "throughput_sample_transcripts.parquet", index=False)
-    run.drop(columns=["text"]).to_csv(RESULTS / "transcribe_throughput_per_clip.csv", index=False)
-    (RESULTS / "transcribe_throughput.json").write_text(json.dumps(
+    run.to_parquet(INTERIM / f"throughput_sample_transcripts{sfx}.parquet", index=False)
+    run.drop(columns=["text"]).to_csv(RESULTS / f"transcribe_throughput{sfx}_per_clip.csv", index=False)
+    (RESULTS / f"transcribe_throughput{sfx}.json").write_text(json.dumps(
         {"checks": checks, "ram_gate": ram_gate, "report": report, "provenance": provenance},
         indent=2, default=str))
-    plot_validation(run, a, b, FIGURES / "transcribe_throughput_cost_structure.png")
-    plot_engineering(rates, chosen, n_full, FIGURES / "transcribe_throughput_threads.png")
+    plot_validation(run, a, b, model_name, FIGURES / f"transcribe_throughput{sfx}_cost_structure.png")
+    plot_engineering(rates, chosen, n_full, model_name, FIGURES / f"transcribe_throughput{sfx}_threads.png")
 
     for c in checks:
         print(f"{c['id']:<3} {'PASS' if c['pass'] else 'FAIL'}  value={c['value']}  bracket={c['bracket']}")
