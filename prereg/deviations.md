@@ -36,3 +36,4 @@ The gate entry above predates the amendment `amendment_lag_gate.md`, which super
 TYRE_NEG share 0.018 against a bracket of 0.02 to 0.08. TYRE_POS fires about as often as TYRE_NEG (111 against 110 clips), which suggests false TYRE_POS matches; TYRE_POS precision is expected to be low in the labelled sample. The lexicon is not changed.
 ## Claim extraction: X5 failure stands
 ENERGY share in 2026 rounds 1 to 12 is 1.04 times the 2023 to 2025 share (3 of 225 clips against 1.3%), against a bracket of at least 2. With 3 clips the check had little power (90% Poisson interval of the ratio about 0.3 to 2.7). Energy talk in aired 2026 radio did not rise measurably; what is aired is the broadcaster's choice.
+## Claim labels: convention review after labelling
