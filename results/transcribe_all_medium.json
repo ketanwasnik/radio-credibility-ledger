@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "id": "F1",
+      "value": 27.33030310460641,
+      "bracket": [
+        19.7,
+        32.7
+      ],
+      "pass": true
+    },
+    {
+      "id": "F2",
+      "value": 0.0,
+      "bracket": [
+        null,
+        0.015
+      ],
+      "pass": true
+    },
+    {
+      "id": "F3",
+      "value": 0,
+      "bracket": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "F4",
+      "value": 0.008421606684650305,
+      "bracket": [
+        null,
+        0.03
+      ],
+      "pass": true
+    },
+    {
+      "id": "F5",
+      "value": 2.456928256,
+      "bracket": [
+        null,
+        3.0
+      ],
+      "pass": true
+    },
+    {
+      "id": "F6",
+      "value": 1.0578999296152947,
+      "bracket": [
+        0.8,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "id": "F7",
+      "value": 0,
+      "bracket": [
+        0,
+        0
+      ],
+      "pass": true
+    }
+  ],
+  "ram_gate": {
+    "peak_rss_gb": 2.456928256,
+    "budget_gb": 6.0,
+    "pass": true
+  },
+  "report": {
+    "n_clips": 15199,
+    "n_ok": 15199,
+    "n_failed": 0,
+    "failures_first_10": [],
+    "by_season": {
+      "2018": {
+        "n": 1463,
+        "ok": 1463
+      },
+      "2019": {
+        "n": 2084,
+        "ok": 2084
+      },
+      "2020": {
+        "n": 2154,
+        "ok": 2154
+      },
+      "2021": {
+        "n": 2836,
+        "ok": 2836
+      },
+      "2023": {
+        "n": 2858,
+        "ok": 2858
+      },
+      "2024": {
+        "n": 2790,
+        "ok": 2790
+      },
+      "2025": {
+        "n": 766,
+        "ok": 766
+      },
+      "2026": {
+        "n": 248,
+        "ok": 248
+      }
+    },
+    "transcription_h": 27.33030310460641,
+    "last_session_wall_h": 27.444286450370278,
+    "rate_first_quarter": 9.841953236356412,
+    "rate_last_quarter": 10.41180163601847,
+    "throughput_test_rate": 10.30052858869967,
+    "real_time_factor": 0.5898588058773591,
+    "tokens_per_clip_median": 20.0,
+    "audio_h": 46.333635833333325,
+    "transcripts_table": "data/interim/transcripts_medium.parquet",
+    "transcripts_sha256": "af2df60aeb719aa8b3de7af5906d3470637c3833e957c81e8f36e5f713f03997",
+    "hash_columns": [
+      "source_id",
+      "ok",
+      "text",
+      "n_tokens"
+    ]
+  },
+  "provenance": {
+    "hf_dataset": "MikCil/f1-team-radio",
+    "hf_revision": "a0b99e1a325d92d63b574541a24902a660a352ea",
+    "openf1_base": "https://api.openf1.org/v1",
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.2",
+    "faster_whisper_version": "1.2.1",
+    "ctranslate2_version": "4.9.3",
+    "av_version": "19.1.0",
+    "whisper_settings": {
+      "model": "medium",
+      "device": "cpu",
+      "compute_type": "int8",
+      "language": "en",
+      "task": "transcribe",
+      "beam_size": 5,
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "without_timestamps": true,
+      "vad_filter": false
+    },
+    "cpu_threads": 6,
+    "accuracy_gate_passed_at_run": true,
+    "season_tag": "2018-2025 history, R26 rounds 1-12",
+    "sample": "broadcast radio sample"
+  }
+}
