@@ -1,0 +1,50 @@
+{
+  "seed": 6211,
+  "lexicon_version": "v1",
+  "lexicon_sha256": "db95979e1341123ec69266bbb01a234216ed08622b67131490969cc5fd75b574",
+  "pool_size": 6074,
+  "excluded_wer_sample_clips": 70,
+  "throughput_clips_in_sample": 7,
+  "stratum_sizes": {
+    "H1|A1": 41,
+    "H1|A2": 12,
+    "H1|A3": 49,
+    "H1|B": 642,
+    "H1|C": 1357,
+    "H1|D": 3767,
+    "H2|A1": 3,
+    "H2|A2": 1,
+    "H2|A3": 2,
+    "H2|B": 20,
+    "H2|C": 33,
+    "H2|D": 147
+  },
+  "main_allocation": {
+    "H1|A1": 40,
+    "H1|A2": 12,
+    "H1|A3": 15,
+    "H1|B": 42,
+    "H1|C": 15,
+    "H1|D": 26,
+    "H2|A1": 3,
+    "H2|A2": 1,
+    "H2|A3": 2,
+    "H2|B": 18,
+    "H2|C": 27,
+    "H2|D": 99
+  },
+  "reserve_allocation": {
+    "H1|A1": 1,
+    "H1|A2": 0,
+    "H1|B": 49
+  },
+  "main_clips": 300,
+  "reserve_clips": 50,
+  "unusable": [],
+  "main_with_lap": 226,
+  "main_by_half": {
+    "H1": 150,
+    "H2": 150
+  },
+  "audio_minutes_main": 57.9756
+}
