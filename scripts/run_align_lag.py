@@ -1,4 +1,5 @@
 import json
+import math
 import platform
 import sys
 from datetime import datetime, timezone
@@ -21,6 +22,8 @@ FIGURES = ROOT / "figures"
 TRANSCRIPTS = INTERIM / "transcripts_medium.parquet"
 CLIPS = INTERIM / "clips_all.parquet"
 OUT = INTERIM / "messages_lap.parquet"
+FIRST_RUN = RESULTS / "align_lag_first_run.json"
+QUANTILES = [0.05, 0.25, 0.5, 0.75, 0.95]
 
 TRANSCRIPT_SHA256 = "af2df60aeb719aa8b3de7af5906d3470637c3833e957c81e8f36e5f713f03997"
 HASH_COLS = ["source_id", "ok", "text", "n_tokens"]
@@ -82,16 +85,16 @@ def lag_stats(x):
     return {"n": int(len(x)), "median_s": float(q[1]), "q25_s": float(q[0]), "q75_s": float(q[2])}
 
 
-def plot_validation(lag, med, path):
+def plot_validation(has_out, path):
     fig, ax = plt.subplots(figsize=(8, 4.5))
-    ax.hist(lag, bins=np.arange(-120, 300, 10), color="#4C72B0", edgecolor="white")
-    lo, hi = BRACKETS["L4"]
-    ax.axvspan(lo, hi, color="0.9", zorder=0, label=f"pre-registered median bracket [{lo:.0f}, {hi:.0f}] s")
-    ax.axvline(med, color="#C44E52", lw=1.5, label=f"median {med:.1f} s")
+    bins = np.arange(-10, 60, 1)
+    ax.hist(-has_out["out_start_minus_pit_s"], bins=bins, color="#4C72B0", alpha=0.8,
+            label="pit.date - out-lap start")
+    ax.hist(has_out["lane_duration"], bins=bins, color="#DD8452", alpha=0.6, label="lane_duration")
     ax.axvline(0, color="k", lw=0.8)
-    ax.set_xlabel("Lag = pit entry time - message time (s)")
-    ax.set_ylabel("Immediate box calls (count)")
-    ax.set_title(f"Message-to-pit-entry lag, immediate box calls with a stop within {FORWARD_K} laps\n"
+    ax.set_xlabel("Time (s)")
+    ax.set_ylabel("Pit stops (count)")
+    ax.set_title(f"Pit record time after the out-lap start vs pit-lane time, n={len(has_out)} stops\n"
                  f"measured · {SEASON_TAG} · {SAMPLE_TAG}", fontsize=10)
     ax.legend(fontsize=8)
     fig.tight_layout()
@@ -99,23 +102,48 @@ def plot_validation(lag, med, path):
     plt.close(fig)
 
 
-def plot_engineering(fwd, per_season, path):
-    seasons = sorted(fwd["season"].unique())
-    fig, ax = plt.subplots(figsize=(8, 4.5))
-    data = [fwd.loc[fwd["season"] == s, "lag_s"].to_numpy() for s in seasons]
-    ax.boxplot(data, showfliers=False)
-    for i, d in enumerate(data, start=1):
-        ax.scatter(np.full(len(d), i) + np.random.default_rng(SEED).uniform(-0.15, 0.15, len(d)), d,
-                   s=6, color="#4C72B0", alpha=0.5)
-    labels = [f"{s}{' R1-12' if s == 2026 else ''}\nn={len(d)}, "
-              f"±{LAP_TOL} lap {per_season[s]['share_within']:.2f}" for s, d in zip(seasons, data)]
-    ax.set_xticks(range(1, len(seasons) + 1), labels, fontsize=8)
-    ax.axhline(0, color="k", lw=0.8)
-    ax.set_ylabel("Lag = pit entry time - message time (s)")
-    ax.set_title(f"Lag by season, immediate box calls\nmeasured · {SEASON_TAG} · {SAMPLE_TAG}", fontsize=10)
+def plot_engineering(near, path):
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.5), gridspec_kw={"width_ratios": [1, 1.4]})
+    d = near["dlap"].astype("float").fillna(99)
+    order = sorted(d.unique())
+    a1.bar([("no stop" if x == 99 else f"{x:+.0f}") for x in order], [int((d == x).sum()) for x in order],
+           color="#4C72B0")
+    a1.set_xlabel("Pit lap - message lap")
+    a1.set_ylabel("Immediate box calls (count)")
+    hit = near[(near["dlap"].abs() <= LAP_TOL).fillna(False).astype(bool)]
+    colours = {2023: "#4C72B0", 2024: "#55A868", 2025: "#C44E52", 2026: "#8172B2"}
+    jit = np.random.default_rng(SEED).uniform(-0.15, 0.15, len(hit))
+    for s in sorted(hit["season"].unique()):
+        sel = (hit["season"] == s).to_numpy()
+        a2.scatter(hit["dlap"].astype(float).to_numpy()[sel] + jit[sel], hit["lag_entry_s"].to_numpy()[sel],
+                   s=18, color=colours.get(int(s), "0.5"), label=f"{s}{' R1-12' if s == 2026 else ''}")
+    a2.axhline(0, color="k", lw=0.8)
+    a2.set_xticks([-1, 0, 1])
+    a2.set_xlabel("Pit lap - message lap")
+    a2.set_ylabel("Pit-lane entry time - message time (s)")
+    a2.legend(fontsize=8)
+    fig.suptitle(f"Immediate box calls: lap offset and lag to pit-lane entry, n={len(near)}\n"
+                 f"measured · {SEASON_TAG} · {SAMPLE_TAG}", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
+
+
+def _same(a, b):
+    if a is None or b is None:
+        return a is None and b is None
+    return math.isclose(float(a), float(b), rel_tol=1e-12, abs_tol=1e-9)
+
+
+def reproduces(values, msg_hash):
+    current = RESULTS / "align_lag.json"
+    if not FIRST_RUN.exists():
+        if not current.exists():
+            return None
+        FIRST_RUN.write_text(current.read_text())
+    prev = json.loads(FIRST_RUN.read_text())
+    same = all(_same(ch["value"], values[ch["id"]]) for ch in prev["checks"])
+    return bool(same and prev["report"]["messages_lap_sha256"] == msg_hash)
 
 
 def main():
@@ -176,11 +204,20 @@ def main():
         "share_within_forward_0_1": float(((near["dlap"] >= 0) & (near["dlap"] <= 1)).fillna(False).mean()),
         "period_difference": diff, "per_season": per_season,
         "box_any_within": [kb, nb], "gate_pass": gate_pass,
+        "pit_timing_quantiles": {
+            "pit_date_minus_out_lap_start_s": (-has_out["out_start_minus_pit_s"]).quantile(QUANTILES).round(2).to_dict(),
+            "lane_duration_s": has_out["lane_duration"].quantile(QUANTILES).round(2).to_dict(),
+            "share_pit_date_after_out_lap_start": float((has_out["out_start_minus_pit_s"] < 0).mean()),
+        },
+        "lag_entry_within": lag_stats(hit["lag_entry_s"].dropna()),
+        "lag_entry_by_dlap": {str(d): lag_stats(g["lag_entry_s"].dropna()) for d, g in hit.groupby("dlap")},
+        "share_within_stamped_after_entry": float((hit["lag_entry_s"] < 0).mean()) if len(hit) else None,
     }
     out = msgs[["source_id", "source", "season", "round", "session_key", "driver_number", "team",
                 "t_msg_utc", "lap", "is_call", "is_box"]]
     out.to_parquet(OUT, index=False)
     report["messages_lap_sha256"] = batch.table_sha256(out, OUT_HASH_COLS)
+    report["reproduces_first_run"] = reproduces(values, report["messages_lap_sha256"])
     provenance = {
         "hf_revision": json.loads((RESULTS / "ingest_coverage.json").read_text())["provenance"]["hf_revision"],
         "openf1_base": ingest.OPENF1_BASE, "query_utc": query_utc, "cache": str(CACHE.relative_to(ROOT)),
@@ -191,16 +228,21 @@ def main():
     }
     (RESULTS / "align_lag.json").write_text(json.dumps(
         {"checks": checks, "report": report, "provenance": provenance}, indent=2, default=str))
-    near_all[["source_id", "season", "session_key", "driver_number", "lap", "pit_lap", "dlap", "lag_s",
+    near_all[["source_id", "season", "session_key", "driver_number", "lap", "pit_lap", "dlap", "lag_s", "lag_entry_s",
               "within"]].to_csv(RESULTS / "align_lag_calls.csv", index=False)
-    if len(fwd):
-        plot_validation(fwd["lag_s"], values["L4"], FIGURES / "align_lag_hist.png")
-        plot_engineering(fwd, per_season, FIGURES / "align_lag_by_season.png")
+    plot_validation(has_out, FIGURES / "align_pit_timing.png")
+    if len(near_all):
+        plot_engineering(near_all, FIGURES / "align_calls_offset_lag.png")
 
     for ch in checks:
         print(f"{ch['id']:4s} {ch['value']!s:>22.22s}  {ch['bracket']}  {'PASS' if ch['pass'] else 'FAIL'}")
     print(f"gate 90% Wilson {report['gate_wilson90']}")
     print(f"period difference {diff}")
+    print(f"pit timing {report['pit_timing_quantiles']}")
+    print(f"lag to pit-lane entry, calls within tolerance {report['lag_entry_within']}")
+    print(f"lag to pit-lane entry by lap offset {report['lag_entry_by_dlap']}")
+    print(f"share stamped after pit-lane entry {report['share_within_stamped_after_entry']}")
+    print(f"reproduces first run {report['reproduces_first_run']}")
     print("GATE PASS: continue to M3" if gate_pass else "GATE FAIL: STOP, investigate before M3")
 
 

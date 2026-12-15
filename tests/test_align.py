@@ -134,3 +134,11 @@ def test_cluster_bootstrap_median_diff():
     assert 25 < p < 35 and lo > 0
     again = align.cluster_bootstrap_median_diff(v, g, c, "a", "b", 500, 3)
     assert again == align.cluster_bootstrap_median_diff(v, g, c, "a", "b", 500, 3)
+
+
+def test_entry_time_is_record_time_minus_lane_time():
+    p = align.pit_table(_pit(into_lap_s=80.0))
+    assert p.loc[0, "t_pit"] - p.loc[0, "t_entry"] == pd.Timedelta(seconds=21.0)
+    m = align.assign_laps(_msgs([LAP_S * 4 + 50]), align.lap_windows(_laps()))
+    near = align.nearest_pit(m, p)
+    assert abs(near.loc[0, "lag_entry_s"] - 9.0) < 1e-6 and abs(near.loc[0, "lag_s"] - 30.0) < 1e-6

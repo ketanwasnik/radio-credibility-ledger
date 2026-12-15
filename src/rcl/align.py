@@ -60,19 +60,20 @@ def assign_laps(msgs, windows):
 
 
 def pit_table(pit):
-    """Pit entries with UTC time, entry lap and pit-lane time."""
-    cols = ["session_key", "driver_number", "pit_lap", "t_pit", "lane_duration"]
+    """Pit stops with UTC record time, in-lap, pit-lane time and pit-lane entry time (record time minus lane time)."""
+    cols = ["session_key", "driver_number", "pit_lap", "t_pit", "lane_duration", "t_entry"]
     if pit.empty:
         return pd.DataFrame(columns=cols)
     p = pit.dropna(subset=["date", "lap_number"]).copy()
     lane = p["lane_duration"] if "lane_duration" in p.columns else p.get("pit_duration")
-    return pd.DataFrame({
+    out = pd.DataFrame({
         "session_key": p["session_key"].astype("Int64"),
         "driver_number": p["driver_number"].astype(int).astype(str),
         "pit_lap": p["lap_number"].astype("Int64"),
         "t_pit": ingest.to_utc(p["date"]),
         "lane_duration": pd.to_numeric(lane, errors="coerce"),
     }).reset_index(drop=True)
+    return out.assign(t_entry=out["t_pit"] - pd.to_timedelta(out["lane_duration"], unit="s"))
 
 
 def pit_semantics(pits, windows):
@@ -98,10 +99,11 @@ def _pairs(msgs, pits):
     m = msgs[msgs["lap"].notna()][["source_id", "session_key", "driver_number", "season", "lap",
                                     "t_msg_utc"]]
     m = m.assign(session_key=m["session_key"].astype("Int64"))
-    j = m.merge(pits[["session_key", "driver_number", "pit_lap", "t_pit"]],
+    j = m.merge(pits[["session_key", "driver_number", "pit_lap", "t_pit", "t_entry"]],
                 on=["session_key", "driver_number"], how="left")
     j["dlap"] = (j["pit_lap"] - j["lap"]).astype("Float64")
     j["lag_s"] = (j["t_pit"] - j["t_msg_utc"]).dt.total_seconds()
+    j["lag_entry_s"] = (j["t_entry"] - j["t_msg_utc"]).dt.total_seconds()
     return j
 
 

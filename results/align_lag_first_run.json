@@ -1,0 +1,167 @@
+{
+  "checks": [
+    {
+      "id": "L1",
+      "value": 0.9971711456859972,
+      "bracket": [
+        0.9,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "id": "L1b",
+      "value": 0.9911598302687411,
+      "bracket": [
+        0.9,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "id": "L2",
+      "value": 0.7464192708333334,
+      "bracket": [
+        0.7,
+        0.97
+      ],
+      "pass": true
+    },
+    {
+      "id": "L3n",
+      "value": 28,
+      "bracket": [
+        50,
+        600
+      ],
+      "pass": false
+    },
+    {
+      "id": "L3",
+      "value": 0.8214285714285714,
+      "bracket": [
+        0.8,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "id": "L4",
+      "value": 93.445,
+      "bracket": [
+        -30.0,
+        90.0
+      ],
+      "pass": false
+    },
+    {
+      "id": "L5",
+      "value": 0.17391304347826086,
+      "bracket": [
+        null,
+        0.25
+      ],
+      "pass": true
+    },
+    {
+      "id": "L6",
+      "value": 0.5283018867924528,
+      "bracket": [
+        0.4,
+        0.9
+      ],
+      "pass": true
+    }
+  ],
+  "report": {
+    "transcript_sha256": "af2df60aeb719aa8b3de7af5906d3470637c3833e957c81e8f36e5f713f03997",
+    "n_messages": 6144,
+    "n_sessions": 82,
+    "n_sessions_with_laps": 82,
+    "n_pit_entries": 2833,
+    "n_pit_entries_with_out_lap": 2828,
+    "out_start_minus_pit_s_median": -20.265,
+    "gate_wilson90": [
+      0.6759452539160034,
+      0.9102681126348893
+    ],
+    "dlap_counts": {
+      "-2.0": 1,
+      "-1.0": 15,
+      "0.0": 6,
+      "1.0": 2,
+      "2.0": 1,
+      "<NA>": 3
+    },
+    "lag_forward": {
+      "n": 10,
+      "median_s": 93.445,
+      "q25_s": 30.134500000000003,
+      "q75_s": 168.46675
+    },
+    "share_within_forward_0_1": 0.2857142857142857,
+    "period_difference": {
+      "median_2025_2026_minus_2023_2024_s": 34.266000000000005,
+      "ci90_s": [
+        -2568.6369999999997,
+        125.472
+      ],
+      "per_period": false
+    },
+    "per_season": {
+      "2023": {
+        "n_calls": 14,
+        "share_within": 0.7142857142857143,
+        "n": 5,
+        "median_s": 76.312,
+        "q25_s": 29.109,
+        "q75_s": 174.137
+      },
+      "2024": {
+        "n_calls": 5,
+        "share_within": 1.0,
+        "n": 0,
+        "median_s": null,
+        "q25_s": null,
+        "q75_s": null
+      },
+      "2025": {
+        "n_calls": 7,
+        "share_within": 0.8571428571428571,
+        "n": 4,
+        "median_s": 131.017,
+        "q25_s": 91.23625,
+        "q75_s": 164.03799999999998
+      },
+      "2026": {
+        "n_calls": 2,
+        "share_within": 1.0,
+        "n": 1,
+        "median_s": 3.609,
+        "q25_s": 3.609,
+        "q75_s": 3.609
+      }
+    },
+    "box_any_within": [
+      56,
+      106
+    ],
+    "gate_pass": false,
+    "messages_lap_sha256": "d658b48acc3f468cc16c61cdb76b739d88ae7a51f9aba55fe52d5b2e6f85dbbb"
+  },
+  "provenance": {
+    "hf_revision": "a0b99e1a325d92d63b574541a24902a660a352ea",
+    "openf1_base": "https://api.openf1.org/v1",
+    "query_utc": "2026-12-15T09:00:09.794764+00:00",
+    "cache": "data/cache/openf1",
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.2",
+    "transcriber": "faster-whisper medium, frozen settings",
+    "call_pattern": "\\bbox box\\b|\\bbox (?:this lap|now)\\b",
+    "box_pattern": "\\bbox(?:ing|ed)?\\b",
+    "seed": 5281,
+    "n_boot": 2000,
+    "season_tag": "2023-2025 history, R26 rounds 1-12",
+    "sample_tag": "broadcast radio sample"
+  }
+}

@@ -147,12 +147,57 @@
       106
     ],
     "gate_pass": false,
-    "messages_lap_sha256": "d658b48acc3f468cc16c61cdb76b739d88ae7a51f9aba55fe52d5b2e6f85dbbb"
+    "pit_timing_quantiles": {
+      "pit_date_minus_out_lap_start_s": {
+        "0.05": 0.84,
+        "0.25": 17.96,
+        "0.5": 20.26,
+        "0.75": 23.07,
+        "0.95": 40.06
+      },
+      "lane_duration_s": {
+        "0.05": 18.1,
+        "0.25": 21.8,
+        "0.5": 23.45,
+        "0.75": 27.83,
+        "0.95": 91.7
+      },
+      "share_pit_date_after_out_lap_start": 0.9982319660537482
+    },
+    "lag_entry_within": {
+      "n": 23,
+      "median_s": -11.288,
+      "q25_s": -21.9635,
+      "q75_s": -0.26400000000000023
+    },
+    "lag_entry_by_dlap": {
+      "-1.0": {
+        "n": 15,
+        "median_s": -14.460739,
+        "q25_s": -25.1795,
+        "q75_s": -8.5915
+      },
+      "0.0": {
+        "n": 6,
+        "median_s": 9.226,
+        "q25_s": -6.88875,
+        "q75_s": 39.11975
+      },
+      "1.0": {
+        "n": 2,
+        "median_s": 137.12,
+        "q25_s": 130.3615,
+        "q75_s": 143.8785
+      }
+    },
+    "share_within_stamped_after_entry": 0.7391304347826086,
+    "messages_lap_sha256": "d658b48acc3f468cc16c61cdb76b739d88ae7a51f9aba55fe52d5b2e6f85dbbb",
+    "reproduces_first_run": true
   },
   "provenance": {
     "hf_revision": "a0b99e1a325d92d63b574541a24902a660a352ea",
     "openf1_base": "https://api.openf1.org/v1",
-    "query_utc": "2026-12-15T09:00:09.794764+00:00",
+    "query_utc": "2026-12-15T09:32:08.727257+00:00",
     "cache": "data/cache/openf1",
     "python_version": "3.12.16",
     "pandas_version": "3.1.2",
