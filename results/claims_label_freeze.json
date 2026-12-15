@@ -1,0 +1,18 @@
+{
+  "sha256": "a2b5bac4ee722fff3595d15c5926aad1ac786088db4933fb2fb6a447ab04da8a",
+  "frozen_utc": "2026-12-15T22:58:30.907096+00:00",
+  "sets": [
+    "main",
+    "reserve"
+  ],
+  "n_clips": 350,
+  "n_unintelligible": 20,
+  "pit_positives_main": {
+    "PIT_NOW": 37,
+    "PIT_FUTURE": 17
+  },
+  "pit_positives_used": {
+    "PIT_NOW": 40,
+    "PIT_FUTURE": 17
+  }
+}
