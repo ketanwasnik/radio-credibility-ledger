@@ -1,0 +1,199 @@
+{
+  "checks": [
+    {
+      "id": "X1",
+      "check": "PIT_NOW clips in the message pool",
+      "value": 45,
+      "bracket": [
+        35,
+        70
+      ],
+      "pass": true
+    },
+    {
+      "id": "X2",
+      "check": "PIT_FUTURE clips in the message pool",
+      "value": 13,
+      "bracket": [
+        15,
+        70
+      ],
+      "pass": false
+    },
+    {
+      "id": "X3",
+      "check": "STAY_OUT clips in the message pool",
+      "value": 56,
+      "bracket": [
+        45,
+        100
+      ],
+      "pass": true
+    },
+    {
+      "id": "X4",
+      "check": "TYRE_NEG share of the message pool",
+      "value": 0.01806640625,
+      "bracket": [
+        0.02,
+        0.08
+      ],
+      "pass": false
+    },
+    {
+      "id": "X5",
+      "check": "ENERGY share 2026 / ENERGY share 2023-2025",
+      "value": 1.038421052631579,
+      "bracket": [
+        2.0,
+        null
+      ],
+      "pass": false
+    },
+    {
+      "id": "X6",
+      "check": "Share of immediate box calls (alignment flag) marked PIT_NOW",
+      "value": 1.0,
+      "bracket": [
+        0.95,
+        null
+      ],
+      "pass": true
+    }
+  ],
+  "report": {
+    "claims_sha256": "d59ba6d00917ce2cdc082d07418bb513e3aa5ba43e1a1f8211c2ad261154dd18",
+    "lexicon_sha256": "db95979e1341123ec69266bbb01a234216ed08622b67131490969cc5fd75b574",
+    "lexicon_version": "v1",
+    "n_clips": 15199,
+    "n_pool": 6144,
+    "pool_counts_by_season": {
+      "2023": {
+        "PIT_NOW": 21,
+        "PIT_FUTURE": 8,
+        "STAY_OUT": 30,
+        "TYRE_NEG": 39,
+        "TYRE_POS": 54,
+        "ENERGY": 36,
+        "CODE": 70,
+        "n": 2629
+      },
+      "2024": {
+        "PIT_NOW": 13,
+        "PIT_FUTURE": 3,
+        "STAY_OUT": 14,
+        "TYRE_NEG": 61,
+        "TYRE_POS": 45,
+        "ENERGY": 38,
+        "CODE": 88,
+        "n": 2581
+      },
+      "2025": {
+        "PIT_NOW": 8,
+        "PIT_FUTURE": 1,
+        "STAY_OUT": 9,
+        "TYRE_NEG": 10,
+        "TYRE_POS": 10,
+        "ENERGY": 2,
+        "CODE": 21,
+        "n": 709
+      },
+      "2026": {
+        "PIT_NOW": 3,
+        "PIT_FUTURE": 1,
+        "STAY_OUT": 3,
+        "TYRE_NEG": 1,
+        "TYRE_POS": 2,
+        "ENERGY": 3,
+        "CODE": 3,
+        "n": 225
+      }
+    },
+    "share_by_season": {
+      "2018": {
+        "PIT_NOW": 0.025974025974025976,
+        "PIT_FUTURE": 0.003417634996582365,
+        "STAY_OUT": 0.010936431989063569,
+        "TYRE_NEG": 0.03144224196855776,
+        "TYRE_POS": 0.01845522898154477,
+        "ENERGY": 0.02050580997949419,
+        "CODE": 0.023923444976076555
+      },
+      "2019": {
+        "PIT_NOW": 0.023512476007677544,
+        "PIT_FUTURE": 0.0028790786948176585,
+        "STAY_OUT": 0.008637236084452975,
+        "TYRE_NEG": 0.024472168905950095,
+        "TYRE_POS": 0.013915547024952015,
+        "ENERGY": 0.024472168905950095,
+        "CODE": 0.031190019193857964
+      },
+      "2020": {
+        "PIT_NOW": 0.02042711234911792,
+        "PIT_FUTURE": 0.00046425255338904364,
+        "STAY_OUT": 0.012070566388115135,
+        "TYRE_NEG": 0.03064066852367688,
+        "TYRE_POS": 0.020891364902506964,
+        "ENERGY": 0.019498607242339833,
+        "CODE": 0.028783658310120707
+      },
+      "2021": {
+        "PIT_NOW": 0.02150916784203103,
+        "PIT_FUTURE": 0.001763046544428773,
+        "STAY_OUT": 0.007404795486600846,
+        "TYRE_NEG": 0.0232722143864598,
+        "TYRE_POS": 0.01763046544428773,
+        "ENERGY": 0.019393511988716503,
+        "CODE": 0.03244005641748942
+      },
+      "2023": {
+        "PIT_NOW": 0.00798782807151008,
+        "PIT_FUTURE": 0.0030429821224800305,
+        "STAY_OUT": 0.011411182959300114,
+        "TYRE_NEG": 0.014834537847090148,
+        "TYRE_POS": 0.020540129326740205,
+        "ENERGY": 0.013693419551160137,
+        "CODE": 0.026626093571700267
+      },
+      "2024": {
+        "PIT_NOW": 0.005036807438977141,
+        "PIT_FUTURE": 0.001162340178225494,
+        "STAY_OUT": 0.005424254165052305,
+        "TYRE_NEG": 0.023634250290585045,
+        "TYRE_POS": 0.01743510267338241,
+        "ENERGY": 0.014722975590856257,
+        "CODE": 0.03409531189461449
+      },
+      "2025": {
+        "PIT_NOW": 0.011283497884344146,
+        "PIT_FUTURE": 0.0014104372355430183,
+        "STAY_OUT": 0.012693935119887164,
+        "TYRE_NEG": 0.014104372355430184,
+        "TYRE_POS": 0.014104372355430184,
+        "ENERGY": 0.0028208744710860366,
+        "CODE": 0.029619181946403384
+      },
+      "2026": {
+        "PIT_NOW": 0.013333333333333334,
+        "PIT_FUTURE": 0.0044444444444444444,
+        "STAY_OUT": 0.013333333333333334,
+        "TYRE_NEG": 0.0044444444444444444,
+        "TYRE_POS": 0.008888888888888889,
+        "ENERGY": 0.013333333333333334,
+        "CODE": 0.013333333333333334
+      }
+    },
+    "energy_share_2023_2025": 0.012840006757898294,
+    "energy_share_2026": 0.013333333333333334,
+    "n_immediate_calls": 36
+  },
+  "provenance": {
+    "transcript_sha256": "af2df60aeb719aa8b3de7af5906d3470637c3833e957c81e8f36e5f713f03997",
+    "messages_lap_sha256": "d658b48acc3f468cc16c61cdb76b739d88ae7a51f9aba55fe52d5b2e6f85dbbb",
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.2",
+    "transcriber": "faster-whisper medium, frozen settings",
+    "season_tag": "2018-2021, 2023-2025 history, R26 rounds 1-12",
+    "sample_tag": "broadcast radio sample"
+  }
+}
