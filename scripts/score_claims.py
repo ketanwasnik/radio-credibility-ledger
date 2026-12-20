@@ -119,6 +119,8 @@ def estimate(d):
             "unweighted": {"tp": int((x & y).sum()), "fp": int((x & ~y).sum()), "fn": int((~x & y).sum()),
                            "tn": int((~x & ~y).sum())},
             "per_stratum": {k: {m: int(v) for m, v in row.items()} for k, row in per.iterrows()},
+            "precision_outside_ci90": bool(np.isfinite(p) and not plo <= p <= phi),
+            "recall_outside_ci90": bool(np.isfinite(r) and not rlo <= r <= rhi),
         }
     return out
 
@@ -162,7 +164,8 @@ def plot_validation(est, path):
         v = np.array([est[c][metric] for c in CATS], float)
         lo = np.array([est[c][f"{metric}_ci90"][0] for c in CATS], float)
         hi = np.array([est[c][f"{metric}_ci90"][1] for c in CATS], float)
-        ax.errorbar(xs + off, v, yerr=[np.nan_to_num(v - lo), np.nan_to_num(hi - v)], fmt="o", ms=8,
+        yerr = [np.clip(np.nan_to_num(v - lo), 0, None), np.clip(np.nan_to_num(hi - v), 0, None)]
+        ax.errorbar(xs + off, v, yerr=yerr, fmt="o", ms=8,
                     color=col, ecolor=col, elinewidth=2, capsize=0, label=f"{metric} (90% bootstrap interval)")
     for cat, metric, thr in GATE:
         k = CATS.index(cat)
@@ -170,6 +173,8 @@ def plot_validation(est, path):
         ax.hlines(thr, k + off - 0.1, k + off + 0.1, color="#191919", lw=2)
     ax.plot([], [], color="#191919", lw=2, label="gate threshold")
     ax.set_xticks(xs, CATS, fontsize=9)
+    ax.text(1.0, -0.14, "A point outside its interval is drawn with the bar stopping at the point.",
+            transform=ax.transAxes, ha="right", fontsize=7, color="#666666")
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("Estimate over the pool (-)")
     ax.grid(axis="y", color="#e6e6e6", lw=0.8)
@@ -247,7 +252,9 @@ def main():
         u = e["unweighted"]
         print(f"{cat:<11} {e['precision']:9.3f}  [{e['precision_ci90'][0]:.3f}, {e['precision_ci90'][1]:.3f}] "
               f"{e['recall']:8.3f}  [{e['recall_ci90'][0]:.3f}, {e['recall_ci90'][1]:.3f}]   "
-              f"{u['tp']}/{u['fp']}/{u['fn']}")
+              f"{u['tp']}/{u['fp']}/{u['fn']}"
+              f"{'  (precision outside its interval)' if e['precision_outside_ci90'] else ''}"
+              f"{'  (recall outside its interval)' if e['recall_outside_ci90'] else ''}")
     for cid in ("K1", "K2", "K3", "K4"):
         print(f"{cid} {LABELS_K[cid]}: {k[cid]:.3f}  {BRACKETS[cid]}  {'PASS' if within(cid, k[cid]) else 'FAIL'}")
     for g in gate:
