@@ -66,20 +66,31 @@ def stratum_totals(m, team_col):
     return g.assign(K=g["K"].astype(int))
 
 
-def stratified_exact(n_s, x_s, N_s, K_s):
-    """Exact upper tail P(O >= o), O a sum of independent hypergeometrics; also E0 and the smallest attainable p (Gart, 1970)."""
+def _pmf(n_s, N_s, K_s):
     pmf = np.array([1.0])
-    pmin = 1.0
+    top, bottom = 1.0, 1.0
     for n, N, K in zip(n_s, N_s, K_s):
         lo, hi = max(0, n - (N - K)), min(n, K)
-        k = np.arange(0, hi + 1)
-        p = stats.hypergeom.pmf(k, N, K, n)
+        p = stats.hypergeom.pmf(np.arange(0, hi + 1), N, K, n)
         p[:lo] = 0.0
         pmf = np.convolve(pmf, p)
-        pmin *= p[hi]
+        top *= p[hi]
+        bottom *= p[lo]
+    return pmf, top, bottom
+
+
+def stratified_exact(n_s, x_s, N_s, K_s):
+    """Exact upper tail P(O >= o), O a sum of independent hypergeometrics; also E0 and the smallest attainable p (Gart, 1970)."""
+    pmf, pmin, _ = _pmf(n_s, N_s, K_s)
     o = int(np.sum(x_s))
     e0 = float(np.sum(np.asarray(n_s) * np.asarray(K_s) / np.asarray(N_s)))
     return float(min(1.0, pmf[o:].sum())), e0, float(pmin)
+
+
+def stratified_exact_lower(n_s, x_s, N_s, K_s):
+    """Exact lower tail P(O <= o) and its smallest attainable value."""
+    pmf, _, pmin = _pmf(n_s, N_s, K_s)
+    return float(min(1.0, pmf[:int(np.sum(x_s)) + 1].sum())), float(pmin)
 
 
 def test_table(ex, cand, totals):
@@ -88,13 +99,19 @@ def test_table(ex, cand, totals):
     per = sub.groupby(["team", "gram", "stratum"]).agg(n=("event", "size"), x=("event", "sum")).reset_index()
     per = per.merge(totals[["N", "K"]], left_on="stratum", right_index=True)
     lead = sub[sub["event"]].groupby(["team", "gram"])["lead"].median()
+    lead_q = sub[sub["event"]].groupby(["team", "gram"])["lead"].quantile([0.25, 0.75]).unstack()
     rows = []
     for (t, g), q in per.groupby(["team", "gram"], sort=True):
         p, e0, pmin = stratified_exact(q["n"].to_numpy(int), q["x"].to_numpy(int), q["N"].to_numpy(int),
                                        q["K"].to_numpy(int))
+        pl, plmin = stratified_exact_lower(q["n"].to_numpy(int), q["x"].to_numpy(int), q["N"].to_numpy(int),
+                                           q["K"].to_numpy(int))
         o = int(q["x"].sum())
         rows.append({"team": t, "gram": g, "n": int(q["n"].sum()), "O": o, "E0": e0,
-                     "lift": o / e0 if e0 else np.nan, "p": p, "p_min": pmin, "lead": lead.get((t, g), np.nan)})
+                     "lift": o / e0 if e0 else np.nan, "p": p, "p_min": pmin, "p_lower": pl, "p_lower_min": plmin,
+                     "lead": lead.get((t, g), np.nan),
+                     "lead_q25": lead_q[0.25].get((t, g), np.nan) if len(lead_q) else np.nan,
+                     "lead_q75": lead_q[0.75].get((t, g), np.nan) if len(lead_q) else np.nan})
     return pd.DataFrame(rows)
 
 

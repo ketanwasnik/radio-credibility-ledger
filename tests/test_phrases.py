@@ -111,3 +111,21 @@ def test_tarone_matches_loop_definition():
             k += 1
         _, _, kept = phrases.tarone_bh(p, pmin, 0.1)
         assert kept == int((pmin <= 0.1 / k).sum())
+
+
+def test_lower_tail_complements_upper():
+    n, x, N, K = [5, 4], [1, 2], [30, 20], [8, 9]
+    up, _, _ = phrases.stratified_exact(n, x, N, K)
+    up_next, _, _ = phrases.stratified_exact(n, [x[0] + 1, x[1]], N, K)
+    low, lmin = phrases.stratified_exact_lower(n, x, N, K)
+    assert np.isclose(low, 1 - up_next)
+    assert np.isclose(lmin, stats.hypergeom.pmf(0, 30, 8, 5) * stats.hypergeom.pmf(0, 20, 9, 4))
+
+
+def test_lead_quartiles_in_table():
+    ex = pd.DataFrame({"source_id": [f"m{i}" for i in range(6)], "team": "X", "stratum": "s",
+                       "event": [True, True, True, True, False, False], "lead": [0, 1, 2, 3, None, None],
+                       "gram": "box"})
+    tot = pd.DataFrame({"N": [6], "K": [4]}, index=["s"])
+    t = phrases.test_table(ex, pd.DataFrame({"team": ["X"], "gram": ["box"]}), tot)
+    assert t.loc[0, "lead"] == 1.5 and t.loc[0, "lead_q25"] == 0.75 and t.loc[0, "lead_q75"] == 2.25

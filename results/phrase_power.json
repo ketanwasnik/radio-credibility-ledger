@@ -1,0 +1,102 @@
+{
+  "report": {
+    "n_messages": 4315,
+    "n_strata": 943,
+    "teams": [
+      "Alpine",
+      "Aston Martin",
+      "Ferrari",
+      "Haas F1 Team",
+      "McLaren",
+      "Mercedes",
+      "RB",
+      "Red Bull Racing",
+      "Sauber",
+      "Williams"
+    ],
+    "team_names_raw": [
+      "Alfa Romeo",
+      "AlphaTauri",
+      "Alpine",
+      "Aston Martin",
+      "Ferrari",
+      "Haas F1 Team",
+      "Kick Sauber",
+      "McLaren",
+      "Mercedes",
+      "RB",
+      "Racing Bulls",
+      "Red Bull Racing",
+      "Williams"
+    ],
+    "event_share_by_team": {
+      "Alpine": 0.21753246753246752,
+      "Aston Martin": 0.22922636103151864,
+      "Ferrari": 0.1706896551724138,
+      "Haas F1 Team": 0.23397435897435898,
+      "McLaren": 0.2304921968787515,
+      "Mercedes": 0.21418020679468242,
+      "RB": 0.23039215686274508,
+      "Red Bull Racing": 0.18584070796460178,
+      "Sauber": 0.19095477386934673,
+      "Williams": 0.1597222222222222
+    },
+    "n_candidates": 3708,
+    "n_after_screen": 1256,
+    "detection": {
+      "null": {
+        "3": 0.0,
+        "5": 0.0,
+        "8": 0.0,
+        "12": 0.0,
+        "20": 0.0
+      },
+      "0.5": {
+        "3": 0.0,
+        "5": 0.0,
+        "8": 0.0,
+        "12": 0.0,
+        "20": 0.015
+      },
+      "0.75": {
+        "3": 0.0,
+        "5": 0.0,
+        "8": 0.0,
+        "12": 0.035,
+        "20": 0.705
+      },
+      "1.0": {
+        "3": 0.0,
+        "5": 0.0,
+        "8": 0.125,
+        "12": 0.705,
+        "20": 0.995
+      }
+    },
+    "minimum_detectable_n": 20,
+    "checks": {
+      "B0": 0.206720741599073,
+      "P1": 0.705,
+      "P2": 0.0,
+      "P3": 0.0
+    },
+    "P4_monotone": true
+  },
+  "provenance": {
+    "transcript_sha256": "af2df60aeb719aa8b3de7af5906d3470637c3833e957c81e8f36e5f713f03997",
+    "messages_lap_sha256": "d658b48acc3f468cc16c61cdb76b739d88ae7a51f9aba55fe52d5b2e6f85dbbb",
+    "seed": 8123,
+    "reps": 200,
+    "window": [
+      -1,
+      3
+    ],
+    "nmax": 4,
+    "min_msgs": 5,
+    "q": 0.1,
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.2",
+    "season_tag": "2023-2025 history",
+    "sample_tag": "broadcast radio sample"
+  }
+}
