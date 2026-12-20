@@ -1,0 +1,1640 @@
+{
+  "report": {
+    "sets": [
+      "main",
+      "reserve"
+    ],
+    "n_scored": 350,
+    "n_intelligible": 330,
+    "n_unintelligible": 20,
+    "unintelligible_by_stratum": {
+      "H1|A1": 1,
+      "H1|B": 2,
+      "H1|C": 1,
+      "H2|B": 3,
+      "H2|C": 1,
+      "H2|D": 12
+    },
+    "unintelligible_empty_transcript": 1,
+    "strata_with_no_intelligible_clip": [],
+    "census_strata": [
+      "H1|A1",
+      "H1|A2",
+      "H2|A1",
+      "H2|A2",
+      "H2|A3"
+    ],
+    "census_strata_with_unintelligible": [
+      "H1|A1"
+    ],
+    "stratum_N": {
+      "H1|A1": 41,
+      "H1|A2": 12,
+      "H1|A3": 49,
+      "H1|B": 642,
+      "H1|C": 1357,
+      "H1|D": 3767,
+      "H2|A1": 3,
+      "H2|A2": 1,
+      "H2|A3": 2,
+      "H2|B": 20,
+      "H2|C": 33,
+      "H2|D": 147
+    },
+    "stratum_n_intelligible": {
+      "H1|A1": 40,
+      "H1|A2": 12,
+      "H1|A3": 15,
+      "H1|B": 89,
+      "H1|C": 14,
+      "H1|D": 26,
+      "H2|A1": 3,
+      "H2|A2": 1,
+      "H2|A3": 2,
+      "H2|B": 15,
+      "H2|C": 26,
+      "H2|D": 87
+    },
+    "estimates_pool": {
+      "PIT_NOW": {
+        "precision": 0.7210227272727271,
+        "precision_ci90": [
+          0.7210227272727272,
+          0.7210227272727272
+        ],
+        "recall": 0.40325366004025115,
+        "recall_ci90": [
+          0.2914298100071992,
+          0.5835507721878052
+        ],
+        "weighted": {
+          "tp": 31.724999999999987,
+          "fp": 12.275,
+          "fn": 46.947565543071164,
+          "tn": 5983.0524344569285
+        },
+        "unweighted": {
+          "tp": 31,
+          "fp": 12,
+          "fn": 9,
+          "tn": 278
+        },
+        "per_stratum": {
+          "H1|A1": {
+            "tp": 29,
+            "fp": 11,
+            "fn": 0
+          },
+          "H1|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H1|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|B": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6
+          },
+          "H1|C": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A1": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0
+          },
+          "H2|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|B": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "H2|C": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "precision_outside_ci90": true,
+        "recall_outside_ci90": false
+      },
+      "PIT_FUTURE": {
+        "precision": 0.7692307692307693,
+        "precision_ci90": [
+          0.7692307692307693,
+          0.7692307692307693
+        ],
+        "recall": 0.3909281248627359,
+        "recall_ci90": [
+          0.24995553225549763,
+          0.6622516556291391
+        ],
+        "weighted": {
+          "tp": 10.0,
+          "fp": 3.0,
+          "fn": 15.580149812734083,
+          "tn": 6045.419850187265
+        },
+        "unweighted": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 7,
+          "tn": 310
+        },
+        "per_stratum": {
+          "H1|A1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "H1|A2": {
+            "tp": 9,
+            "fp": 3,
+            "fn": 0
+          },
+          "H1|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H1|B": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H1|C": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H2|A2": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|B": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|C": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "precision_outside_ci90": false,
+        "recall_outside_ci90": false
+      },
+      "STAY_OUT": {
+        "precision": 0.7018193031144002,
+        "precision_ci90": [
+          0.5205057045945113,
+          0.8831329016342893
+        ],
+        "recall": 0.1715046692983963,
+        "recall_ci90": [
+          0.07503501329304137,
+          0.6456462951892109
+        ],
+        "weighted": {
+          "tp": 37.93333333333333,
+          "fp": 16.116666666666664,
+          "fn": 183.2462618841832,
+          "tn": 5836.703738115816
+        },
+        "unweighted": {
+          "tp": 13,
+          "fp": 7,
+          "fn": 8,
+          "tn": 302
+        },
+        "per_stratum": {
+          "H1|A1": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1
+          },
+          "H1|A2": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|A3": {
+            "tp": 11,
+            "fp": 4,
+            "fn": 0
+          },
+          "H1|B": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 5
+          },
+          "H1|C": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H2|A1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A3": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "H2|B": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|C": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H2|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "precision_outside_ci90": false,
+        "recall_outside_ci90": false
+      },
+      "TYRE_NEG": {
+        "precision": 0.9939726432940731,
+        "precision_ci90": [
+          0.9240945032480161,
+          1.0
+        ],
+        "recall": 0.5848119826672764,
+        "recall_ci90": [
+          0.09517008970076765,
+          0.9925251191971376
+        ],
+        "weighted": {
+          "tp": 209.30910914927767,
+          "fp": 1.2692307692307692,
+          "fn": 148.59927055702917,
+          "tn": 5714.822389524461
+        },
+        "unweighted": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 4,
+          "tn": 320
+        },
+        "per_stratum": {
+          "H1|A1": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          },
+          "H1|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H1|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|B": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|C": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H2|A1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|B": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|C": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "H2|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "precision_outside_ci90": false,
+        "recall_outside_ci90": false
+      },
+      "TYRE_POS": {
+        "precision": 0.03088768907434367,
+        "precision_ci90": [
+          0.00974639828172177,
+          1.0
+        ],
+        "recall": 0.03028042348817178,
+        "recall_ci90": [
+          0.009864581235615254,
+          0.40717150271290403
+        ],
+        "weighted": {
+          "tp": 3.319230769230769,
+          "fp": 104.14205457463885,
+          "fn": 106.29716117216118,
+          "tn": 5860.241553483969
+        },
+        "unweighted": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 7,
+          "tn": 318
+        },
+        "per_stratum": {
+          "H1|A1": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          "H1|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H1|B": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "H1|C": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "H1|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|B": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|C": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 4
+          },
+          "H2|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "precision_outside_ci90": false,
+        "recall_outside_ci90": false
+      },
+      "ENERGY": {
+        "precision": 0.651583620285211,
+        "precision_ci90": [
+          0.0,
+          1.0
+        ],
+        "recall": 0.7151152054049368,
+        "recall_ci90": [
+          0.0,
+          1.0
+        ],
+        "weighted": {
+          "tp": 8.482713915298184,
+          "fp": 4.535897435897436,
+          "fn": 3.3793103448275863,
+          "tn": 6057.602078303977
+        },
+        "unweighted": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 2,
+          "tn": 324
+        },
+        "per_stratum": {
+          "H1|A1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|A3": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "H1|B": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|C": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|B": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|C": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "H2|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          }
+        },
+        "precision_outside_ci90": false,
+        "recall_outside_ci90": false
+      },
+      "CODE": {
+        "precision": 1.0,
+        "precision_ci90": [
+          1.0,
+          1.0
+        ],
+        "recall": 0.6958122451405168,
+        "recall_ci90": [
+          0.5774780906162436,
+          0.8141994482355762
+        ],
+        "weighted": {
+          "tp": 175.7902621722846,
+          "fp": 0.0,
+          "fn": 76.85010654784968,
+          "tn": 5821.359631279865
+        },
+        "unweighted": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 19,
+          "tn": 285
+        },
+        "per_stratum": {
+          "H1|A1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H1|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "H1|B": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 8
+          },
+          "H1|C": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H1|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|A3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|B": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          "H2|C": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "H2|D": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8
+          }
+        },
+        "precision_outside_ci90": false,
+        "recall_outside_ci90": false
+      }
+    },
+    "estimates_by_half": {
+      "H1": {
+        "PIT_NOW": {
+          "precision": 0.7249999999999999,
+          "precision_ci90": [
+            0.725,
+            0.725
+          ],
+          "recall": 0.40165717127013095,
+          "recall_ci90": [
+            0.28898550170544074,
+            0.5721796296298791
+          ],
+          "weighted": {
+            "tp": 29.72499999999999,
+            "fp": 11.275,
+            "fn": 44.2808988764045,
+            "tn": 5782.7191011235955
+          },
+          "unweighted": {
+            "tp": 29,
+            "fp": 11,
+            "fn": 7,
+            "tn": 149
+          },
+          "per_stratum": {
+            "H1|A1": {
+              "tp": 29,
+              "fp": 11,
+              "fn": 0
+            },
+            "H1|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "H1|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|B": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 6
+            },
+            "H1|C": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "precision_outside_ci90": true,
+          "recall_outside_ci90": false
+        },
+        "PIT_FUTURE": {
+          "precision": 0.75,
+          "precision_ci90": [
+            0.75,
+            0.75
+          ],
+          "recall": 0.38167696437363996,
+          "recall_ci90": [
+            0.23679776111313672,
+            0.6870229007633588
+          ],
+          "weighted": {
+            "tp": 9.0,
+            "fp": 3.0,
+            "fn": 14.580149812734083,
+            "tn": 5841.419850187265
+          },
+          "unweighted": {
+            "tp": 9,
+            "fp": 3,
+            "fn": 6,
+            "tn": 178
+          },
+          "per_stratum": {
+            "H1|A1": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 4
+            },
+            "H1|A2": {
+              "tp": 9,
+              "fp": 3,
+              "fn": 0
+            },
+            "H1|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "H1|B": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "H1|C": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "STAY_OUT": {
+          "precision": 0.7095741274415627,
+          "precision_ci90": [
+            0.5212936279218701,
+            0.8978546269612553
+          ],
+          "recall": 0.1687144116105031,
+          "recall_ci90": [
+            0.07363286008291152,
+            0.6572701620153732
+          ],
+          "weighted": {
+            "tp": 36.93333333333333,
+            "fp": 15.116666666666664,
+            "fn": 181.9770311149524,
+            "tn": 5633.9729688850475
+          },
+          "unweighted": {
+            "tp": 12,
+            "fp": 6,
+            "fn": 7,
+            "tn": 171
+          },
+          "per_stratum": {
+            "H1|A1": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 1
+            },
+            "H1|A2": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|A3": {
+              "tp": 11,
+              "fp": 4,
+              "fn": 0
+            },
+            "H1|B": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5
+            },
+            "H1|C": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "TYRE_NEG": {
+          "precision": 1.0,
+          "precision_ci90": [
+            1.0,
+            1.0
+          ],
+          "recall": 0.5875859260996331,
+          "recall_ci90": [
+            0.09517008970076765,
+            0.9937246204839787
+          ],
+          "weighted": {
+            "tp": 209.30910914927767,
+            "fp": 0.0,
+            "fn": 146.9096153846154,
+            "tn": 5511.781275466107
+          },
+          "unweighted": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 3,
+            "tn": 188
+          },
+          "per_stratum": {
+            "H1|A1": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "H1|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "H1|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|B": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|C": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "TYRE_POS": {
+          "precision": 0.019304645796820168,
+          "precision_ci90": [
+            0.006832212908904987,
+            1.0
+          ],
+          "recall": 0.01985083057627353,
+          "recall_ci90": [
+            0.006899397805174148,
+            0.6666666666666666
+          ],
+          "weighted": {
+            "tp": 2.05,
+            "fp": 104.14205457463885,
+            "fn": 101.2202380952381,
+            "tn": 5660.5877073301235
+          },
+          "unweighted": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 3,
+            "tn": 189
+          },
+          "per_stratum": {
+            "H1|A1": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "H1|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "H1|B": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "H1|C": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "H1|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "ENERGY": {
+          "precision": 0.6882996211850475,
+          "precision_ci90": [
+            0.0,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci90": [
+            1.0,
+            1.0
+          ],
+          "weighted": {
+            "tp": 7.213483146067416,
+            "fp": 3.2666666666666666,
+            "fn": 0.0,
+            "tn": 5857.519850187266
+          },
+          "unweighted": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 194
+          },
+          "per_stratum": {
+            "H1|A1": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|A3": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "H1|B": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|C": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "CODE": {
+          "precision": 1.0,
+          "precision_ci90": [
+            1.0,
+            1.0
+          ],
+          "recall": 0.7363103641211175,
+          "recall_ci90": [
+            0.6102909607497973,
+            0.8595445359271948
+          ],
+          "weighted": {
+            "tp": 173.12359550561797,
+            "fp": 0.0,
+            "fn": 61.999531835206,
+            "tn": 5632.876872659177
+          },
+          "unweighted": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 10,
+            "tn": 162
+          },
+          "per_stratum": {
+            "H1|A1": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "H1|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "H1|B": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 8
+            },
+            "H1|C": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H1|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        }
+      },
+      "H2": {
+        "PIT_NOW": {
+          "precision": 0.6666666666666666,
+          "precision_ci90": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "recall": 0.4285714285714286,
+          "recall_ci90": [
+            0.27272727272727276,
+            1.0
+          ],
+          "weighted": {
+            "tp": 2.0,
+            "fp": 1.0,
+            "fn": 2.6666666666666665,
+            "tn": 200.33333333333337
+          },
+          "unweighted": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2,
+            "tn": 129
+          },
+          "per_stratum": {
+            "H2|A1": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 0
+            },
+            "H2|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|B": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "H2|C": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "PIT_FUTURE": {
+          "precision": 1.0,
+          "precision_ci90": [
+            1.0,
+            1.0
+          ],
+          "recall": 0.5,
+          "recall_ci90": [
+            0.5,
+            0.5
+          ],
+          "weighted": {
+            "tp": 1.0,
+            "fp": 0.0,
+            "fn": 1.0,
+            "tn": 204.0
+          },
+          "unweighted": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "tn": 132
+          },
+          "per_stratum": {
+            "H2|A1": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "H2|A2": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|B": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|C": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "STAY_OUT": {
+          "precision": 0.5,
+          "precision_ci90": [
+            0.5,
+            0.5
+          ],
+          "recall": 0.4406779661016949,
+          "recall_ci90": [
+            0.20800000000000002,
+            1.0
+          ],
+          "weighted": {
+            "tp": 1.0,
+            "fp": 1.0,
+            "fn": 1.2692307692307692,
+            "tn": 202.73076923076925
+          },
+          "unweighted": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "tn": 131
+          },
+          "per_stratum": {
+            "H2|A1": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A3": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "H2|B": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|C": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "H2|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "TYRE_NEG": {
+          "precision": 0.0,
+          "precision_ci90": [
+            0.0,
+            0.0
+          ],
+          "recall": 0.0,
+          "recall_ci90": [
+            0.0,
+            0.0
+          ],
+          "weighted": {
+            "tp": 0.0,
+            "fp": 1.2692307692307692,
+            "fn": 1.6896551724137931,
+            "tn": 203.04111405835545
+          },
+          "unweighted": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "tn": 132
+          },
+          "per_stratum": {
+            "H2|A1": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|B": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|C": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "H2|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "TYRE_POS": {
+          "precision": 1.0,
+          "precision_ci90": [
+            1.0,
+            1.0
+          ],
+          "recall": 0.2,
+          "recall_ci90": [
+            0.0,
+            0.5
+          ],
+          "weighted": {
+            "tp": 1.2692307692307692,
+            "fp": 0.0,
+            "fn": 5.076923076923077,
+            "tn": 199.6538461538462
+          },
+          "unweighted": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 4,
+            "tn": 129
+          },
+          "per_stratum": {
+            "H2|A1": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|B": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|C": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 4
+            },
+            "H2|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "ENERGY": {
+          "precision": 0.5,
+          "precision_ci90": [
+            0.0,
+            1.0
+          ],
+          "recall": 0.2730385164051355,
+          "recall_ci90": [
+            0.0,
+            1.0
+          ],
+          "weighted": {
+            "tp": 1.2692307692307692,
+            "fp": 1.2692307692307692,
+            "fn": 3.3793103448275863,
+            "tn": 200.0822281167109
+          },
+          "unweighted": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 2,
+            "tn": 130
+          },
+          "per_stratum": {
+            "H2|A1": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|B": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|C": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "H2|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        },
+        "CODE": {
+          "precision": 1.0,
+          "precision_ci90": [
+            1.0,
+            1.0
+          ],
+          "recall": 0.15223097112860892,
+          "recall_ci90": [
+            0.0,
+            0.33079847908745247
+          ],
+          "weighted": {
+            "tp": 2.6666666666666665,
+            "fp": 0.0,
+            "fn": 14.85057471264368,
+            "tn": 188.48275862068965
+          },
+          "unweighted": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 9,
+            "tn": 123
+          },
+          "per_stratum": {
+            "H2|A1": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A2": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|A3": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|B": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "H2|C": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "H2|D": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 8
+            }
+          },
+          "precision_outside_ci90": false,
+          "recall_outside_ci90": false
+        }
+      }
+    },
+    "checks": {
+      "K1": 0.05714285714285714,
+      "K2": 37.0,
+      "K3": 0.7209302325581395,
+      "K4": 0.29160024085754105
+    },
+    "k1_main_set_only": 0.06666666666666667,
+    "gate": [
+      {
+        "category": "PIT_NOW",
+        "metric": "recall",
+        "threshold": 0.85,
+        "value": 0.40325366004025115,
+        "ci90": [
+          0.2914298100071992,
+          0.5835507721878052
+        ],
+        "pass": false,
+        "interval_includes_threshold": false
+      },
+      {
+        "category": "PIT_NOW",
+        "metric": "precision",
+        "threshold": 0.8,
+        "value": 0.7210227272727271,
+        "ci90": [
+          0.7210227272727272,
+          0.7210227272727272
+        ],
+        "pass": false,
+        "interval_includes_threshold": false
+      },
+      {
+        "category": "PIT_FUTURE",
+        "metric": "recall",
+        "threshold": 0.85,
+        "value": 0.3909281248627359,
+        "ci90": [
+          0.24995553225549763,
+          0.6622516556291391
+        ],
+        "pass": false,
+        "interval_includes_threshold": false
+      },
+      {
+        "category": "PIT_FUTURE",
+        "metric": "precision",
+        "threshold": 0.8,
+        "value": 0.7692307692307693,
+        "ci90": [
+          0.7692307692307693,
+          0.7692307692307693
+        ],
+        "pass": false,
+        "interval_includes_threshold": false
+      },
+      {
+        "category": "TYRE_NEG",
+        "metric": "recall",
+        "threshold": 0.7,
+        "value": 0.5848119826672764,
+        "ci90": [
+          0.09517008970076765,
+          0.9925251191971376
+        ],
+        "pass": false,
+        "interval_includes_threshold": true
+      }
+    ],
+    "gate_pass": false,
+    "speakers": {
+      "PIT_NOW": {
+        "driver": 2,
+        "engineer": 38,
+        "both": 0,
+        "unclear": 0
+      },
+      "PIT_FUTURE": {
+        "driver": 1,
+        "engineer": 16,
+        "both": 0,
+        "unclear": 0
+      },
+      "STAY_OUT": {
+        "driver": 1,
+        "engineer": 19,
+        "both": 1,
+        "unclear": 0
+      },
+      "TYRE_NEG": {
+        "driver": 6,
+        "engineer": 2,
+        "both": 1,
+        "unclear": 0
+      },
+      "TYRE_POS": {
+        "driver": 7,
+        "engineer": 3,
+        "both": 0,
+        "unclear": 0
+      },
+      "ENERGY": {
+        "driver": 2,
+        "engineer": 2,
+        "both": 0,
+        "unclear": 0
+      },
+      "CODE": {
+        "driver": 2,
+        "engineer": 40,
+        "both": 3,
+        "unclear": 0
+      }
+    },
+    "sensitivity_no_speech_as_other": {
+      "n_moved": 1,
+      "PIT_FUTURE": {
+        "precision": 0.7692307692307693,
+        "recall": 0.3909281248627359
+      },
+      "PIT_NOW": {
+        "precision": 0.7210227272727273,
+        "recall": 0.40325366004025115
+      },
+      "TYRE_NEG": {
+        "precision": 0.9939726432940731,
+        "recall": 0.5848433576218066
+      }
+    }
+  },
+  "provenance": {
+    "transcript_sha256": "af2df60aeb719aa8b3de7af5906d3470637c3833e957c81e8f36e5f713f03997",
+    "messages_lap_sha256": "d658b48acc3f468cc16c61cdb76b739d88ae7a51f9aba55fe52d5b2e6f85dbbb",
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.2",
+    "transcriber": "faster-whisper medium, frozen settings",
+    "season_tag": "2023-2025 history, R26 rounds 1-12",
+    "sample_tag": "broadcast radio sample",
+    "lexicon_version": "v1",
+    "lexicon_sha256": "db95979e1341123ec69266bbb01a234216ed08622b67131490969cc5fd75b574",
+    "claims_sha256": "d59ba6d00917ce2cdc082d07418bb513e3aa5ba43e1a1f8211c2ad261154dd18",
+    "labels_sha256": "a2b5bac4ee722fff3595d15c5926aad1ac786088db4933fb2fb6a447ab04da8a",
+    "seed": 6211,
+    "n_boot": 2000,
+    "numpy_version": "2.5.5"
+  }
+}
