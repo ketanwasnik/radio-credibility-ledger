@@ -94,3 +94,32 @@ def bootstrap_pr(df, cat, n_boot, seed, key="stratum", q=(0.05, 0.95)):
         rec = tp / ap
     return (tuple(float(v) for v in np.nanquantile(prec, q)) if np.isfinite(prec).any() else (np.nan, np.nan),
             tuple(float(v) for v in np.nanquantile(rec, q)) if np.isfinite(rec).any() else (np.nan, np.nan))
+
+
+def weighted_confusion(df, cat, key="stratum"):
+    """Estimated pool counts of TP, FP, FN, TN for one category (stratified expansion estimator)."""
+    w = stratum_weights(df, key)
+    x = df[f"pred_{cat}"].to_numpy(bool)
+    y = df[f"true_{cat}"].to_numpy(bool)
+    return {"tp": float(w[x & y].sum()), "fp": float(w[x & ~y].sum()),
+            "fn": float(w[~x & y].sum()), "tn": float(w[~x & ~y].sum())}
+
+
+def claim_share_in(df, cats, mask, key="stratum"):
+    """Weighted share of true clip-category claims that lie in the rows selected by mask."""
+    w = stratum_weights(df, key)
+    y = df[[f"true_{c}" for c in cats]].to_numpy(bool).sum(axis=1)
+    tot = float((w * y).sum())
+    return float((w * y)[np.asarray(mask, bool)].sum()) / tot if tot else float("nan")
+
+
+def speaker_counts(labels, cats, choices=("driver", "engineer", "both", "unclear")):
+    """Counts of who said each ticked category, from the labeller's 'CAT:speaker;...' field."""
+    out = {c: {s: 0 for s in choices} for c in cats}
+    for field in labels["speakers"].fillna("").astype(str):
+        for part in field.split(";"):
+            if ":" in part:
+                c, s = part.split(":", 1)
+                if c in out and s in out[c]:
+                    out[c][s] += 1
+    return out
