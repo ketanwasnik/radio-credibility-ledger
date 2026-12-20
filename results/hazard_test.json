@@ -1,0 +1,154 @@
+{
+  "checks": {
+    "T1": {
+      "value": -0.01309616094517585,
+      "bracket": [
+        0.0,
+        0.004
+      ],
+      "pass": 0.0
+    },
+    "T2": {
+      "value": 0.06508670330073563,
+      "bracket": [
+        0.03,
+        0.2
+      ],
+      "pass": 1.0
+    },
+    "T3": {
+      "value": 0.9033046958584731,
+      "bracket": [
+        0.8,
+        1.2
+      ],
+      "pass": true
+    },
+    "T4_rows": {
+      "value": 11912.0,
+      "bracket": [
+        8000,
+        16000
+      ],
+      "pass": true
+    },
+    "T4_stops": {
+      "value": 355.0,
+      "bracket": [
+        250,
+        600
+      ],
+      "pass": true
+    },
+    "T5": {
+      "value": 297.0,
+      "bracket": [
+        150,
+        600
+      ],
+      "pass": true
+    },
+    "T1_decision_not_met": {
+      "value": true,
+      "bracket": "predicted not met",
+      "pass": true
+    },
+    "T6": {
+      "value": false,
+      "bracket": "R_T >= R_X",
+      "pass": false
+    }
+  },
+  "report": {
+    "n_rows": 11912,
+    "n_stops": 355,
+    "n_races": 11,
+    "bss_R_vs_B": -0.01309616094517585,
+    "bss_R_vs_B_ci95": [
+      -0.02772384982726043,
+      -0.001575237834062582
+    ],
+    "logloss_diff_B_minus_R": -0.0014811399388612713,
+    "logloss_diff_ci95": [
+      -0.0029360717423838885,
+      -5.4812352989525484e-05
+    ],
+    "noise_floor_q95": 0.00021238057612498512,
+    "bss_B_vs_climatology": 0.06508670330073563,
+    "calibration_B": {
+      "intercept": -0.6820482625638608,
+      "slope": 0.9033046958584731
+    },
+    "calibration_R": {
+      "intercept": -0.7771375553292066,
+      "slope": 0.9053294165457675
+    },
+    "auc_B": 0.7772705280745649,
+    "logloss_B": 0.11840495151243002,
+    "hit_rate_B": 0.5605633802816902,
+    "hit_rate_early_B": 0.5830985915492958,
+    "auc_R": 0.7804140408776097,
+    "logloss_R": 0.11988609145129127,
+    "hit_rate_R": 0.6028169014084507,
+    "hit_rate_early_R": 0.6112676056338028,
+    "auc_R_T": 0.7802078369672913,
+    "logloss_R_T": 0.11991982627659868,
+    "hit_rate_R_T": 0.6,
+    "hit_rate_early_R_T": 0.6112676056338028,
+    "bss_R_T_vs_B": -0.013228142616187766,
+    "auc_R_X": 0.7774479706829712,
+    "logloss_R_X": 0.1183576474886582,
+    "hit_rate_R_X": 0.5661971830985916,
+    "hit_rate_early_R_X": 0.5830985915492958,
+    "bss_R_X_vs_B": 0.0002332077628871554,
+    "bss_R_vs_B_green": -0.007499094564015429,
+    "bss_R_vs_B_with_radio": -0.013096160945175406,
+    "races_without_radio": 0,
+    "decision": {
+      "a_lower_ci_above_0": false,
+      "b_above_noise_floor": false,
+      "radio_improves": false
+    }
+  },
+  "counts": {
+    "clips": 314,
+    "in_window": 297,
+    "transcribed_ok": 297,
+    "lapped_messages": 219,
+    "sealed_rounds": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "data_info": {
+    "rows_without_stint": 0,
+    "penalty_messages": 243
+  },
+  "provenance": {
+    "freeze_commit": "826109ebaf24bf7d5d0a9e3f6169ed8f87a44189",
+    "hazard_frozen_sha256": "d10817f91812330f485a86c0a2d4dfcf80ffe8ed4ac8f5ad81fdc274d5e93f99",
+    "seed": 6013,
+    "bootstrap_reps": 2000,
+    "evaluated_utc": "2026-12-20T16:41:24.601830+00:00",
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.2",
+    "season_tag": "R26 rounds 13 onward (sealed), trained on 2023-2025 and R26 rounds 1-12",
+    "sample_tag": "broadcast radio sample, aired radio only",
+    "reported_with": {
+      "G1": 0.304,
+      "medium_keyword_recall": 0.9,
+      "pit_any_precision_q": 0.839,
+      "pit_any_recall": 0.459,
+      "claims_2026_rounds_1_12": 1
+    }
+  }
+}
