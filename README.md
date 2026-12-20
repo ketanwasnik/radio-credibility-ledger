@@ -2,11 +2,15 @@
 
 Can you predict a rival's pit stop by listening to their team radio?
 
-Teams listen to each other's radio, and at least one team has said publicly that it sometimes plants misleading messages. This project uses only free public data to test how much the broadcast radio actually tells you, what it says, how often it turns out to be true, and whether it helps predict the next stop.
+Every F1 team can legally listen to its rivals' radio, and the way teams do it is changing fast. In 2021 Mercedes had around ten student volunteers at its factory transcribing rival radio by ear (TechRound). For 2026 Aston Martin runs an AI system that transcribes and sorts 22 rival channels within about five seconds of each message (CoreWeave).
 
-**Short answer: not much, and not in a way you can use.** On the 2026 races the model had never seen (rounds 13 to 23), adding radio made pit-stop predictions slightly *worse* than a model that only knows tyre age, compound, gaps and race status. The reason is explained below.
+Hearing everything is only half the problem, because not everything said is meant to be true. McLaren CEO Zak Brown has described drivers giving deliberately wrong answers about their tyres on cue, and the team checking tyre condition from images with AI rather than trusting what is said (GPFans).
 
-All results are about radio that was **aired** on the broadcast. That is the broadcaster's selection, a small and uneven part of what teams actually say.
+I don't have live channels, tyre images or a team's computing power. This project uses only free public data, the radio the broadcaster airs (a few dozen clips per race), to test how much it tells you: what it says, how often it turns out to be true, and whether it helps predict the next stop. I expected it wouldn't go far, with so few messages aired, but I wanted to measure how far rather than assume it.
+
+Short answer: not much, and not in a way you can use. On the 2026 races the model had never seen (rounds 13 to 23), adding radio made pit-stop predictions slightly worse than a model that only knows tyre age, compound, gaps and race status. The reason is explained below.
+
+All results are about radio that was aired on the broadcast, with the public feed's timestamps. That is the broadcaster's selection, a small and uneven part of what teams say and hear live.
 
 ---
 
