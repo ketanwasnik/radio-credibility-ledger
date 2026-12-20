@@ -37,3 +37,6 @@ TYRE_NEG share 0.018 against a bracket of 0.02 to 0.08. TYRE_POS fires about as 
 ## Claim extraction: X5 failure stands
 ENERGY share in 2026 rounds 1 to 12 is 1.04 times the 2023 to 2025 share (3 of 225 clips against 1.3%), against a bracket of at least 2. With 3 clips the check had little power (90% Poisson interval of the ratio about 0.3 to 2.7). Energy talk in aired 2026 radio did not rise measurably; what is aired is the broadcaster's choice.
 ## Claim labels: convention review after labelling
+After all 350 clips were labelled and before the freeze, each label was checked against the written conventions in `claims_label.md`. Labels that departed from a convention were corrected: L052, L171, L172, L276, L291. No convention was changed. The review was not blind to the first-pass labels. The corrected labels are the ones frozen by hash in `results/claims_label_freeze.json`.
+## Deviation log: duplicated block
+Commit `90878e4` pasted the log a second time: the entries under the second "Deviations from pre-registration" heading repeat those above it word for word. The log is append-only, so the duplicate stays in place. Four entries (full ingest pre-registration committed after the run; S3 matching computation corrected; folder correction; P1 failure stands) have carried a heading only since they were first committed.
