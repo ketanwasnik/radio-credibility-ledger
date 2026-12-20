@@ -369,7 +369,9 @@ def calibration(p, y, eps=1e-12):
     """Intercept and slope of the logistic recalibration of y on logit(p)."""
     p = np.clip(p, eps, 1 - eps)
     z = np.log(p / (1 - p))
-    res = sm.GLM(np.asarray(y, float), sm.add_constant(z), family=sm.families.Binomial()).fit()
+    if np.ptp(z) == 0:
+        return np.nan, np.nan
+    res = sm.GLM(np.asarray(y, float), sm.add_constant(z, has_constant="add"), family=sm.families.Binomial()).fit()
     return float(res.params[0]), float(res.params[1])
 
 

@@ -229,6 +229,7 @@ def test_metrics_known_values():
     assert hazard.brier_skill(p_ref, p_ref, y) == 0.0
     assert hazard.brier_skill(np.array([0, 0, 1, 1.0]), p_ref, y) == 1.0
     assert hazard.alarm_threshold(np.arange(100) / 100, np.zeros(100), 0.10) == pytest.approx(0.891)
+    assert np.isnan(hazard.calibration(np.full(4, 0.3), y)[1])
 
 
 def test_race_bootstrap_point_matches_and_interval_contains_it():
